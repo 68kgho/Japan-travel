@@ -93,6 +93,9 @@
   .m-rating small{font-weight:500; color:var(--ink-faint);}
   .m-desc{font-size:12.8px; color:var(--ink-soft);}
   .m-fee{font-size:12px; font-weight:700; color:var(--gold);}
+  .m-hours{font-size:11.8px; color:var(--ink-soft);}
+  .m-exhibit{font-size:11.8px; font-weight:700; color:var(--accent);}
+  .m-exhibit.warn{color:var(--vermillion);}
   .chevron{position:absolute; top:14px; right:14px; width:18px; height:18px; color:var(--ink-faint); transition:transform .15s;}
   details[open] .chevron{transform:rotate(180deg);}
 
@@ -165,8 +168,9 @@
 <div class="page">
   <div class="hero-eyebrow">TOKYO ITINERARY PLANNER</div>
   <h1 class="title">도쿄 일정 플래너</h1>
-  <p class="hero-sub">우에노 · 롯폰기 · 신주쿠의 미술관·박물관을 고르고, 근처 맛집과 함께 10/9~10/11 일정을 만들어보세요</p>
-  <div class="notice">※ 표시된 평점·리뷰 수·요금·이동시간은 참고용 예시입니다. 방문 전 공식 홈페이지와 구글 지도에서 최신 정보를 확인하세요.</div>
+  <p class="hero-sub">우에노 · 롯폰기 · 신주쿠 + 야에스(아티존미술관)의 미술관·박물관을 고르고, 근처 맛집과 함께 10/9~10/11 일정을 만들어보세요</p>
+  <div class="notice">✅ 개관시간·휴관일·특별전 정보는 각 미술관 공식 발표를 웹 검색으로 직접 확인해 반영했습니다(2026-09-16 기준). 다만 이 세션은 구글 지도(google.com/maps)에 직접 접속이 차단되어 있어 <b>실시간 구글 평점·리뷰 수는 확인하지 못했고</b>, 표시된 평점은 참고용 추정치입니다 — 방문 전 구글 지도 앱에서 직접 확인해 주세요.</div>
+  <div class="notice">🖼️ 방문기간(10/9~10/11) 중 실제 열리는 특별전은 미술관 카드에 파란색으로, 전시 교체 공백기 등 확인이 더 필요한 경우는 빨간색 ⚠️로 표시했습니다.</div>
   <div class="notice">🚇 이동 경로는 각 구간에서 가장 빠르고 환승이 적은 대중교통 기준으로 제안돼요.</div>
 
   <div class="sec-head"><h2>숙소</h2><div class="hint">전 일정 고정</div></div>
@@ -183,7 +187,7 @@
 
   <div class="sec-head">
     <h2>미술관·박물관 선택</h2>
-    <div class="hint">구글 리뷰 많은 순 정렬 · 요금 표시</div>
+    <div class="hint">구글 리뷰 많은 순 정렬 · 요금·개관시간·특별전 표시</div>
   </div>
   <div class="museum-grid" id="museumGrid"></div>
 
@@ -197,7 +201,7 @@
 (function(){
   "use strict";
 
-  var AREA_LABEL = { ueno:"우에노", roppongi:"롯폰기", shinjuku:"신주쿠", yaesu:"야에스·도쿄역" };
+  var AREA_LABEL = { ueno:"우에노", roppongi:"롯폰기", shinjuku:"신주쿠", yaesu:"야에스·도쿄역(교바시)" };
 
   var DAYS = [
     {key:"d1", date:"2026-10-09", label:"Day 1 · 10월 9일 (금)", short:"9일"},
@@ -210,16 +214,28 @@
   var DUR_OPTS = [15,20,30,45,60,75,90,105,120,150,180,240];
 
   var MUSEUMS = [
-    {id:"mori", name:"모리미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:18500, desc:"롯폰기힐스 53층, 현대미술 전시 + 전망대", duration:90, feeYen:2000, feeLabel:"2,000~2,300엔 (전망대 포함)"},
-    {id:"kahaku", name:"국립과학박물관", area:"ueno", category:"박물관", rating:4.4, reviews:17500, desc:"공룡화석부터 우주까지, 우에노공원 내 대형 과학관", duration:100, feeYen:630, feeLabel:"630엔"},
-    {id:"tokyo-national", name:"도쿄 국립박물관", area:"ueno", category:"박물관", rating:4.5, reviews:17000, desc:"일본 최대 규모, 국보급 소장품", duration:100, feeYen:1000, feeLabel:"1,000엔 (특별전 별도)"},
-    {id:"samurai", name:"사무라이 뮤지엄", area:"shinjuku", category:"박물관", rating:4.5, reviews:10800, desc:"가이드 투어로 즐기는 사무라이 갑옷·무기 전시, 외국인 관광객에게 인기", duration:70, feeYen:2200, feeLabel:"2,200~2,500엔 (가이드 투어 포함)"},
-    {id:"national-art-center", name:"국립신미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:9800, desc:"기둥 없는 유리 외관의 대형 기획전시관", duration:80, feeYen:1500, feeLabel:"기획전별 상이 (약 1,500~2,200엔)"},
-    {id:"sompo", name:"솜포미술관 (SOMPO Museum of Art)", area:"shinjuku", category:"미술관", rating:4.3, reviews:5300, desc:"니시신주쿠 고층빌딩 내 미술관, 고흐 '해바라기' 상설 전시", duration:70, feeYen:1500, feeLabel:"전시별 상이 (약 1,500엔)"},
-    {id:"design-sight", name:"21_21 디자인사이트", area:"roppongi", category:"미술관", rating:4.2, reviews:4900, desc:"안도 다다오 설계, 디자인 중심 기획전", duration:70, feeYen:1400, feeLabel:"1,400엔"},
-    {id:"seiyo", name:"국립서양미술관", area:"ueno", category:"미술관", rating:4.4, reviews:4700, desc:"르 코르뷔지에 설계, 유네스코 세계유산", duration:80, feeYen:500, feeLabel:"500엔 (상설전, 특별전 별도)"},
-    {id:"suntory", name:"산토리미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:3100, desc:"'생활 속의 미'를 테마로 한 공예·미술품", duration:70, feeYen:1500, feeLabel:"전시별 상이 (약 1,500엔)"},
-    {id:"shinjuku-history", name:"신주쿠 역사박물관", area:"shinjuku", category:"박물관", rating:4.0, reviews:520, desc:"에도시대부터 근대까지 신주쿠 지역의 역사를 소개하는 소규모 구립 박물관", duration:50, feeYen:300, feeLabel:"300엔"}
+    {id:"mori", name:"모리미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:18500, desc:"롯폰기힐스 53층, 현대미술 전시 + 전망대", duration:90, feeYen:2000, feeLabel:"2,000~2,300엔 (전망대 포함)",
+      hours:"매일 10:00~22:00 (화요일만 ~17:00) · 연중무휴", exhibitWarn:true, exhibitName:"⚠ 전시 교체 공백기 가능성", exhibitRange:"MAM컬렉션 ~9/23 종료 · '모리 마리코'展 10/31 개막", exhibitNote:"10/9~11 방문기간엔 대형 특별전이 없을 수 있어요 — 도쿄시티뷰 전망대는 정상 운영, 공식 홈페이지 확인 권장"},
+    {id:"kahaku", name:"국립과학박물관", area:"ueno", category:"박물관", rating:4.4, reviews:17500, desc:"공룡화석부터 우주까지, 우에노공원 내 대형 과학관", duration:100, feeYen:630, feeLabel:"630엔",
+      hours:"9:00~17:00 (입장마감 16:30) · 월요일 휴관", exhibitWarn:false, exhibitName:"특별전 '이키모노 초월드전'", exhibitRange:"7/11~10/12", exhibitNote:"방문기간 중 마지막 관람 기회! (10/12 종료 임박)"},
+    {id:"tokyo-national", name:"도쿄 국립박물관", area:"ueno", category:"박물관", rating:4.5, reviews:17000, desc:"일본 최대 규모, 국보급 소장품", duration:100, feeYen:1000, feeLabel:"1,000엔 (특별전 별도)",
+      hours:"9:30~17:00 (금·토 ~20:00) · 월요일 휴관", exhibitWarn:false, exhibitName:"특별전 '우타가와 히로시게: 에도의 베스트 앵글'", exhibitRange:"9/29~12/20", exhibitNote:"방문기간 중 관람 가능"},
+    {id:"samurai", name:"사무라이 뮤지엄", area:"shinjuku", category:"박물관", rating:4.5, reviews:10800, desc:"가이드 투어로 즐기는 사무라이 갑옷·무기 전시, 외국인 관광객에게 인기", duration:70, feeYen:2200, feeLabel:"2,200~2,500엔 (가이드 투어 포함)",
+      hours:"금~일 10:30~20:00 (월~목 ~21:00) · 연중무휴", exhibitWarn:false, exhibitName:null, exhibitRange:null, exhibitNote:"상설 전시·갑옷 체험·검술쇼 중심 (별도 특별전 없음)"},
+    {id:"national-art-center", name:"국립신미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:9800, desc:"기둥 없는 유리 외관의 대형 기획전시관", duration:80, feeYen:1500, feeLabel:"기획전별 상이 (약 1,500~2,200엔)",
+      hours:"10:00~18:00 (기획전 기간 금·토 ~20:00) · 화요일 휴관", exhibitWarn:false, exhibitName:"'루브르미술관展: 르네상스'", exhibitRange:"9/9~12/13", exhibitNote:"방문기간 중 관람 가능, 다빈치 작품 포함"},
+    {id:"sompo", name:"솜포미술관 (SOMPO Museum of Art)", area:"shinjuku", category:"미술관", rating:4.3, reviews:5300, desc:"니시신주쿠 고층빌딩 내 미술관, 고흐 '해바라기' 소장으로 유명", duration:70, feeYen:1500, feeLabel:"전시별 상이 (약 1,500엔)",
+      hours:"10:00~18:00 (금요일 ~20:00, 전시별 상이) · 월요일 휴관", exhibitWarn:false, exhibitName:"개관50주년 '알베르 마르케展'", exhibitRange:"9/22~12/13", exhibitNote:"방문기간 중 관람 가능 (고흐 '해바라기' 동시 전시 여부는 홈페이지 확인 권장)"},
+    {id:"design-sight", name:"21_21 디자인사이트", area:"roppongi", category:"미술관", rating:4.2, reviews:4900, desc:"안도 다다오 설계, 디자인 중심 기획전", duration:70, feeYen:1400, feeLabel:"1,400엔",
+      hours:"10:00~19:00 (입장마감 18:30) · 화요일 휴관", exhibitWarn:false, exhibitName:"'호조키에서 배우다 - 사는 것을 다시 엮다'", exhibitRange:"8/28~2027/1/11", exhibitNote:"방문기간 중 관람 가능"},
+    {id:"seiyo", name:"국립서양미술관", area:"ueno", category:"미술관", rating:4.4, reviews:4700, desc:"르 코르뷔지에 설계, 유네스코 세계유산", duration:80, feeYen:500, feeLabel:"500엔 (상설전, 특별전 별도)",
+      hours:"9:30~17:30 · 월요일 휴관", exhibitWarn:true, exhibitName:"⚠ 방문기간 중 특별전 없음", exhibitRange:"'테이트미술관 터너展'은 10/24 개막", exhibitNote:"특별전은 딱 2주 차이로 시작 전이에요 — 상설전(세계유산 건축+소장품)만 관람 가능"},
+    {id:"suntory", name:"산토리미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:3100, desc:"'생활 속의 미'를 테마로 한 공예·미술품", duration:70, feeYen:1500, feeLabel:"전시별 상이 (약 1,500엔)",
+      hours:"10:00~18:00 (금요일 ~20:00) · 화요일 휴관", exhibitWarn:false, exhibitName:"'이츠오미술관 명품전' (가제)", exhibitRange:"9/16~11/8", exhibitNote:"방문기간 중 관람 가능"},
+    {id:"shinjuku-history", name:"신주쿠 역사박물관", area:"shinjuku", category:"박물관", rating:4.0, reviews:520, desc:"에도시대부터 근대까지 신주쿠 지역의 역사를 소개하는 소규모 구립 박물관", duration:50, feeYen:300, feeLabel:"300엔",
+      hours:"9:30~17:30 (입장마감 17:00) · 2·4주 월요일 휴관", exhibitWarn:false, exhibitName:null, exhibitRange:null, exhibitNote:"상설전 중심의 소규모 박물관"},
+    {id:"artizon", name:"아티존 미술관", area:"yaesu", category:"미술관", rating:4.4, reviews:3400, desc:"이시바시재단(브리지스톤) 소장 인상파~현대미술 컬렉션, 도쿄역 야에스 도보권", duration:80, feeYen:1200, feeLabel:"예약제 1,200엔(웹)/1,500엔(현장) · 학생 무료(웹예약)",
+      hours:"10:00~18:00 (금요일 ~20:00) · 월요일 휴관", exhibitWarn:true, exhibitName:"⚠ 전시 교체 공백기 가능성", exhibitRange:"에트레 솟사스展 ~10/4 종료 · 'JAM SESSION'展 10/24 개막", exhibitNote:"10/9~11 방문기간은 교체기간과 겹쳐 상설 컬렉션 위주일 수 있어요, 공식 홈페이지 확인 권장"}
   ];
 
   var RESTAURANTS = {
@@ -270,6 +286,22 @@
         {name:"카부키초 이자카야거리", rating:3.9, reviews:1100, desc:"다양한 선술집이 밀집한 번화가", walk:9},
         {name:"신주쿠 다치노미 스탠딩바", rating:3.9, reviews:700, desc:"퇴근길 직장인들이 즐겨찾는 서서 마시는 바", walk:5}
       ]
+    },
+    yaesu: {
+      "라멘·소바 (도쿄라멘스트리트)": [
+        {name:"로쿠린샤 도쿄역점", rating:4.3, reviews:2600, desc:"진한 돼지육수 츠케멘의 원조 인기점, 도쿄라멘스트리트 대표주자", walk:3},
+        {name:"규카츠 아오키 도쿄역점", rating:4.2, reviews:1300, desc:"바삭한 규카츠를 셀프 타레에 찍어먹는 체인", walk:5},
+        {name:"무기토메 세이멘조 도쿄역점", rating:4.1, reviews:900, desc:"고소한 니보시 계열 라멘 전문", walk:3},
+        {name:"다이마루 도쿄 B1 소바 카운터", rating:4.0, reviews:600, desc:"백화점 지하의 정갈한 서서 먹는 소바집", walk:2},
+        {name:"도쿄역 야에스지하상가 라멘거리", rating:4.0, reviews:1100, desc:"지하상가에 모인 다양한 라멘 맛집들", walk:2}
+      ],
+      "카페·베이커리 (야에스)": [
+        {name:"브루클린 로스팅 컴퍼니 도쿄역점", rating:4.2, reviews:1000, desc:"뉴욕 브루클린 스타일 스페셜티 커피", walk:4},
+        {name:"메종 카이저 도쿄역점", rating:4.1, reviews:800, desc:"프랑스식 베이커리 카페 체인", walk:4},
+        {name:"다이마루 도쿄 디저트 플로어", rating:4.1, reviews:1200, desc:"백화점 지하의 유명 디저트·화과자 편집숍", walk:2},
+        {name:"도쿄역 야에스북 스타벅스", rating:4.0, reviews:700, desc:"출장객들의 대기 장소로 인기", walk:2},
+        {name:"도쿄역 야에스지하 카페거리", rating:4.0, reviews:500, desc:"짧은 시간에 들르기 좋은 소규모 카페들", walk:2}
+      ]
     }
   };
 
@@ -316,7 +348,7 @@
 
   function addMuseum(day, m){
     if(isMuseumSelected(day, m.id)) return;
-    state.days[day].push({uid:"m-"+m.id+"-"+(uidCounter++), kind:"museum", refId:m.id, area:m.area, name:m.name, rating:m.rating, reviews:m.reviews, duration:m.duration, catLabel:m.category, feeYen:m.feeYen, feeLabel:m.feeLabel});
+    state.days[day].push({uid:"m-"+m.id+"-"+(uidCounter++), kind:"museum", refId:m.id, area:m.area, name:m.name, rating:m.rating, reviews:m.reviews, duration:m.duration, catLabel:m.category, feeYen:m.feeYen, feeLabel:m.feeLabel, hours:m.hours, exhibitName:m.exhibitName});
     expanded[m.id] = true;
   }
   function removeMuseum(day, id){
@@ -444,6 +476,8 @@
         +   '<div class="m-tags"><span class="tag area">'+AREA_LABEL[area]+'</span><span class="tag cat">'+m.category+'</span></div>'
         +   '<div class="m-desc">'+m.desc+'</div>'
         +   '<div class="m-fee">🎫 '+m.feeLabel+'</div>'
+        +   '<div class="m-hours">🕐 '+m.hours+'</div>'
+        +   (m.exhibitName ? '<div class="m-exhibit'+(m.exhibitWarn?' warn':'')+'">'+m.exhibitName+(m.exhibitRange?' · '+m.exhibitRange:'')+'<br><span style="font-weight:500;color:var(--ink-faint);font-size:11px;">'+m.exhibitNote+'</span></div>' : '<div class="m-exhibit" style="color:var(--ink-faint);font-weight:500;">'+m.exhibitNote+'</div>')
         +   '<div class="day-pills">'+dayPills+'</div>'
         +   '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'
         + '</summary>'
@@ -480,6 +514,8 @@
       var metaBits = [AREA_LABEL[s.area]];
       if(s.rating) metaBits.push("★"+s.rating.toFixed(1)+" ("+fmtReviews(s.reviews)+"+)");
       if(s.feeLabel) metaBits.push("🎫 "+s.feeLabel);
+      if(s.hours) metaBits.push("🕐 "+s.hours);
+      if(s.exhibitName) metaBits.push("🖼️ "+s.exhibitName);
 
       rows.push(
         '<div class="stop-row">'

@@ -13,6 +13,8 @@
     --vermillion-soft:#F5DCCB;
     --good:#2E7D5B;
     --good-soft:#DCEEE4;
+    --gold:#9A7B26;
+    --gold-soft:#F1E6C8;
     --line:#E3DAC3;
     --shadow: 0 1px 2px rgba(32,36,43,0.05), 0 8px 24px -12px rgba(32,36,43,0.18);
     --radius:12px;
@@ -24,6 +26,7 @@
       --accent:#89ACD6; --accent-soft:#283A4C;
       --vermillion:#E2803F; --vermillion-soft:#3B2A22;
       --good:#7BC7A2; --good-soft:#1D3128;
+      --gold:#D8BC71; --gold-soft:#3A3220;
       --line:#323942;
       --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
     }
@@ -34,43 +37,50 @@
     --accent:#89ACD6; --accent-soft:#283A4C;
     --vermillion:#E2803F; --vermillion-soft:#3B2A22;
     --good:#7BC7A2; --good-soft:#1D3128;
+    --gold:#D8BC71; --gold-soft:#3A3220;
     --line:#323942;
     --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
   }
 
   *{box-sizing:border-box;}
   body{background:var(--bg); color:var(--ink); font-family:'Noto Sans KR',-apple-system,sans-serif; padding-inline:16px; padding-block:36px; line-height:1.5;}
-  .page{max-width:900px; margin-inline:auto;}
+  .page{max-width:920px; margin-inline:auto;}
   h1,h2,h3{font-family:'Noto Serif KR',serif; text-wrap:balance; margin:0;}
   button{font-family:inherit; cursor:pointer;}
   a{color:inherit;}
 
-  /* header */
   .hero-eyebrow{display:flex; align-items:center; gap:10px; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--vermillion); font-weight:700; margin-bottom:12px;}
   .hero-eyebrow::before{content:""; width:22px; height:1px; background:var(--vermillion);}
   h1.title{font-size:clamp(28px,6vw,38px); font-weight:600;}
   .hero-sub{margin-top:8px; color:var(--ink-soft); font-size:15.5px; font-weight:500;}
-  .notice{
-    margin-top:18px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px;
-    padding:11px 14px; font-size:12.8px; color:var(--ink-soft);
-  }
+  .notice{margin-top:18px; background:var(--surface-2); border:1px solid var(--line); border-radius:10px; padding:11px 14px; font-size:12.8px; color:var(--ink-soft);}
+  .notice + .notice{margin-top:8px;}
 
-  /* section heading */
   .sec-head{display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin:44px 0 16px; flex-wrap:wrap;}
   .sec-head h2{font-size:20px; font-weight:600;}
   .sec-head .hint{font-size:12.5px; color:var(--ink-faint); font-weight:500;}
 
+  /* hotel card */
+  .hotel-card{
+    background:var(--gold-soft); border:1px solid var(--gold); border-radius:var(--radius); padding:16px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;
+  }
+  .hotel-name{font-size:15.5px; font-weight:700; color:var(--ink);}
+  .hotel-addr{font-size:12.5px; color:var(--ink-soft); margin-top:3px;}
+  .hotel-actions{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .hotel-actions .hint2{font-size:11px; color:var(--ink-faint);}
+
+  /* day pills */
+  .day-pills{display:flex; gap:6px; flex-wrap:wrap;}
+  .day-pill{font-size:11px; font-weight:700; padding:4px 10px; border-radius:100px; border:1px solid var(--gold); background:var(--surface); color:var(--gold);}
+  button.day-pill[data-on="1"]{background:var(--gold); border-color:var(--gold); color:var(--surface);}
+  .day-pill.plain{border-color:var(--line); color:var(--ink-soft);}
+
   /* museum cards */
-  .museum-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:14px;}
-  details.museum{
-    background:var(--surface); border:1px solid var(--line); border-radius:var(--radius);
-    box-shadow:var(--shadow); overflow:hidden;
-  }
+  .museum-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px;}
+  details.museum{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
   details.museum[data-selected="1"]{border-color:var(--accent); box-shadow:0 0 0 1.5px var(--accent), var(--shadow);}
-  summary.museum-head{
-    list-style:none; cursor:pointer; padding:14px 14px 12px; display:flex; flex-direction:column; gap:8px;
-    position:relative;
-  }
+  summary.museum-head{list-style:none; cursor:pointer; padding:14px 14px 12px; display:flex; flex-direction:column; gap:8px; position:relative;}
   summary.museum-head::-webkit-details-marker{display:none;}
   .m-top{display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
   .m-rank{font-size:11px; font-weight:700; color:var(--ink-faint); font-variant-numeric:tabular-nums;}
@@ -82,13 +92,9 @@
   .m-rating{font-size:13px; font-weight:700; color:var(--vermillion); font-variant-numeric:tabular-nums; white-space:nowrap;}
   .m-rating small{font-weight:500; color:var(--ink-faint);}
   .m-desc{font-size:12.8px; color:var(--ink-soft);}
+  .m-fee{font-size:12px; font-weight:700; color:var(--gold);}
   .chevron{position:absolute; top:14px; right:14px; width:18px; height:18px; color:var(--ink-faint); transition:transform .15s;}
   details[open] .chevron{transform:rotate(180deg);}
-  .add-btn{
-    align-self:flex-start; margin-top:2px; font-size:12.5px; font-weight:700; padding:6px 12px; border-radius:100px;
-    border:1px solid var(--accent); background:transparent; color:var(--accent);
-  }
-  details.museum[data-selected="1"] .add-btn{background:var(--accent); color:var(--surface); border-color:var(--accent);}
 
   .panel{border-top:1px solid var(--line); background:var(--surface-2); padding:14px;}
   .panel-note{font-size:11.8px; color:var(--ink-faint); margin-bottom:10px;}
@@ -96,65 +102,56 @@
   .cat-tab{font-size:12px; font-weight:700; padding:5px 11px; border-radius:100px; border:1px solid var(--line); background:var(--surface); color:var(--ink-soft);}
   .cat-tab[data-active="1"]{background:var(--accent); border-color:var(--accent); color:var(--surface);}
   .r-list{display:flex; flex-direction:column; gap:8px;}
-  .r-item{
-    display:flex; align-items:center; justify-content:space-between; gap:10px;
-    background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:9px 11px;
-  }
+  .r-item{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:9px 11px; flex-wrap:wrap;}
   .r-item[data-selected="1"]{border-color:var(--good); background:var(--good-soft);}
-  .r-main{min-width:0;}
+  .r-main{min-width:0; flex:1 1 180px;}
   .r-name{font-size:13.3px; font-weight:700; color:var(--ink);}
   .r-meta{font-size:11.6px; color:var(--ink-soft); margin-top:2px;}
-  .r-add{
-    flex:none; font-size:11.5px; font-weight:700; padding:5px 10px; border-radius:100px;
-    border:1px solid var(--good); background:transparent; color:var(--good);
-  }
-  .r-item[data-selected="1"] .r-add{background:var(--good); color:var(--surface);}
 
   /* itinerary */
-  .itin-wrap{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px;}
-  .itin-controls{display:flex; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:16px;}
-  .itin-controls label{font-size:12.5px; font-weight:700; color:var(--ink-soft); display:flex; align-items:center; gap:8px;}
-  .itin-controls input[type="time"]{
-    font:inherit; font-variant-numeric:tabular-nums; border:1px solid var(--line); border-radius:8px; padding:5px 8px; background:var(--surface); color:var(--ink);
-  }
-  .itin-controls .spacer{flex:1;}
-  .btn-ghost{font-size:12.5px; font-weight:700; color:var(--ink-faint); background:none; border:1px solid var(--line); border-radius:100px; padding:6px 12px;}
-  .empty-state{text-align:center; padding:36px 16px; color:var(--ink-faint); font-size:13.5px;}
+  .day-block{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; margin-bottom:18px;}
+  .day-block-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:14px;}
+  .day-block-head h3{font-size:16.5px; font-weight:700;}
+  .day-controls{display:flex; align-items:center; gap:14px; flex-wrap:wrap;}
+  .day-controls label{font-size:12px; font-weight:700; color:var(--ink-soft); display:flex; align-items:center; gap:6px;}
+  .day-controls input[type="time"]{font:inherit; font-variant-numeric:tabular-nums; border:1px solid var(--line); border-radius:8px; padding:4px 7px; background:var(--surface); color:var(--ink);}
+  .btn-ghost{font-size:12px; font-weight:700; color:var(--ink-faint); background:none; border:1px solid var(--line); border-radius:100px; padding:5px 11px;}
+  .empty-state{text-align:center; padding:26px 16px; color:var(--ink-faint); font-size:13px;}
 
-  .stat-row{display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:18px;}
-  .stat-row div{background:var(--surface-2); padding:11px 12px;}
-  .stat-row .k{font-size:11px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.05em;}
-  .stat-row .v{font-size:14.5px; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums;}
+  .stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:10px; overflow:hidden; margin-bottom:16px;}
+  .stat-row div{background:var(--surface-2); padding:10px 11px;}
+  .stat-row .k{font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:.04em;}
+  .stat-row .v{font-size:13.5px; font-weight:700; margin-top:2px; font-variant-numeric:tabular-nums;}
 
   .stop-row{display:flex; gap:12px; align-items:stretch;}
   .stop-time{flex:none; width:52px; font-size:12px; font-weight:700; color:var(--ink-soft); font-variant-numeric:tabular-nums; padding-top:12px; text-align:right;}
-  .stop-card{flex:1; background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:11px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px;}
+  .stop-card{flex:1; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:11px 12px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+  .stop-info{min-width:0;}
   .stop-info .badge{display:inline-block; font-size:10.5px; font-weight:700; padding:1px 7px; border-radius:100px; margin-bottom:4px;}
   .badge.museum-b{background:var(--accent-soft); color:var(--accent);}
   .badge.restaurant-b{background:var(--vermillion-soft); color:var(--vermillion);}
+  .badge.hotel-b{background:var(--gold-soft); color:var(--gold);}
   .stop-name{font-size:14px; font-weight:700;}
-  .stop-sub{font-size:11.8px; color:var(--ink-soft); margin-top:2px;}
+  .stop-sub{font-size:11.8px; color:var(--ink-soft); margin-top:3px; display:flex; align-items:center; gap:6px; flex-wrap:wrap;}
+  .dur-select{font:inherit; font-size:11.5px; border:1px solid var(--line); border-radius:6px; padding:2px 5px; background:var(--surface-2); color:var(--ink); font-variant-numeric:tabular-nums;}
   .stop-actions{display:flex; gap:4px; flex:none;}
   .icon-btn{width:26px; height:26px; border-radius:7px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-soft); display:flex; align-items:center; justify-content:center; font-size:12px;}
   .connector{display:flex; gap:12px; align-items:center; padding:6px 0 6px 52px;}
   .connector .line{width:1.5px; align-self:stretch; background:var(--line); margin-left:8.5px;}
-  .connector-body{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-soft); background:var(--surface-2); border:1px dashed var(--line); border-radius:100px; padding:4px 12px;}
+  .connector-body{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-soft); background:var(--surface-2); border:1px dashed var(--line); border-radius:100px; padding:4px 12px; flex-wrap:wrap;}
   .connector-body b{color:var(--ink); font-variant-numeric:tabular-nums;}
   .connector-body a{color:var(--accent); font-weight:700; text-decoration:none; white-space:nowrap;}
 
-  .route-diagram{display:flex; align-items:center; gap:6px; overflow-x:auto; padding:14px 4px 18px; margin-top:6px;}
+  .route-diagram{display:flex; align-items:center; gap:6px; overflow-x:auto; padding:2px 4px 16px;}
   .route-chip{flex:none; display:flex; flex-direction:column; align-items:center; gap:6px; width:74px;}
-  .route-dot{width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; color:var(--surface); font-variant-numeric:tabular-nums;}
+  .route-dot{width:28px; height:28px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:700; color:var(--surface); font-variant-numeric:tabular-nums;}
   .route-dot.museum-d{background:var(--accent);}
   .route-dot.restaurant-d{background:var(--vermillion);}
+  .route-dot.hotel-d{background:var(--gold);}
   .route-label{font-size:10.5px; text-align:center; color:var(--ink-soft); line-height:1.25; word-break:keep-all;}
-  .route-arrow{flex:none; font-size:11px; color:var(--ink-faint); display:flex; flex-direction:column; align-items:center; gap:2px; width:46px;}
+  .route-arrow{flex:none; font-size:11px; color:var(--ink-faint); display:flex; flex-direction:column; align-items:center; gap:2px; width:44px;}
 
-  .maps-btn{
-    display:inline-flex; align-items:center; gap:8px; margin-top:18px;
-    background:var(--accent); color:var(--surface); font-weight:700; font-size:13.5px;
-    padding:11px 18px; border-radius:100px; text-decoration:none; border:none;
-  }
+  .maps-btn{display:inline-flex; align-items:center; gap:8px; margin-top:16px; background:var(--accent); color:var(--surface); font-weight:700; font-size:13px; padding:10px 16px; border-radius:100px; text-decoration:none; border:none;}
 
   footer{margin-top:52px; padding-top:18px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-faint); text-align:center;}
 
@@ -168,50 +165,61 @@
 <div class="page">
   <div class="hero-eyebrow">TOKYO ITINERARY PLANNER</div>
   <h1 class="title">도쿄 일정 플래너</h1>
-  <p class="hero-sub">미술관·박물관을 고르고, 근처 맛집을 메뉴별로 골라 나만의 동선을 만들어보세요</p>
-  <div class="notice">※ 표시된 평점·리뷰 수·이동시간은 참고용 예시입니다. 방문 전 구글 지도에서 최신 정보를 확인하세요.</div>
+  <p class="hero-sub">우에노 · 롯폰기 · 신주쿠의 미술관·박물관을 고르고, 근처 맛집과 함께 10/9~10/11 일정을 만들어보세요</p>
+  <div class="notice">※ 표시된 평점·리뷰 수·요금·이동시간은 참고용 예시입니다. 방문 전 공식 홈페이지와 구글 지도에서 최신 정보를 확인하세요.</div>
+  <div class="notice">🚇 이동 경로는 각 구간에서 가장 빠르고 환승이 적은 대중교통 기준으로 제안돼요.</div>
+
+  <div class="sec-head"><h2>숙소</h2><div class="hint">전 일정 고정</div></div>
+  <div class="hotel-card">
+    <div>
+      <div class="hotel-name">🏨 케이오 프레소 인 도쿄역 야에스</div>
+      <div class="hotel-addr">도쿄역 야에스구치 인근 · 모든 이동의 거점</div>
+    </div>
+    <div class="hotel-actions">
+      <span class="hint2">일정에 추가</span>
+      <div class="day-pills" id="hotelPills"></div>
+    </div>
+  </div>
 
   <div class="sec-head">
-    <h2>1. 미술관·박물관 선택</h2>
-    <div class="hint">구글 리뷰 많은 순 정렬</div>
+    <h2>미술관·박물관 선택</h2>
+    <div class="hint">구글 리뷰 많은 순 정렬 · 요금 표시</div>
   </div>
   <div class="museum-grid" id="museumGrid"></div>
 
-  <div class="sec-head">
-    <h2>나의 일정</h2>
-    <div class="hint" id="stopCountHint"></div>
-  </div>
-  <div class="itin-wrap">
-    <div class="itin-controls">
-      <label>출발 시각 <input type="time" id="startTime" value="09:30"></label>
-      <div class="spacer"></div>
-      <button class="btn-ghost" id="clearBtn">전체 삭제</button>
-    </div>
-    <div id="itinBody"></div>
-  </div>
+  <div class="sec-head"><h2>나의 일정</h2></div>
+  <div id="itinBody"></div>
 
-  <footer>도쿄 일정 플래너 · 미술관 · 맛집 · 동선</footer>
+  <footer>도쿄 일정 플래너 · 10/9~10/11 · 미술관 · 맛집 · 숙소</footer>
 </div>
 
 <script>
 (function(){
   "use strict";
 
-  var AREA_LABEL = { ueno:"우에노", roppongi:"롯폰기", toyosu:"토요스", azabudai:"아자부다이·토라노몬", omotesando:"오모테산도", sumida:"스미다·료고쿠", mitaka:"미타카·키치조지" };
+  var AREA_LABEL = { ueno:"우에노", roppongi:"롯폰기", shinjuku:"신주쿠", yaesu:"야에스·도쿄역" };
+
+  var DAYS = [
+    {key:"d1", date:"2026-10-09", label:"Day 1 · 10월 9일 (금)", short:"9일"},
+    {key:"d2", date:"2026-10-10", label:"Day 2 · 10월 10일 (토)", short:"10일"},
+    {key:"d3", date:"2026-10-11", label:"Day 3 · 10월 11일 (일)", short:"11일"}
+  ];
+
+  var HOTEL = {id:"hotel", name:"케이오 프레소 인 도쿄역 야에스", area:"yaesu", duration:30};
+
+  var DUR_OPTS = [15,20,30,45,60,75,90,105,120,150,180,240];
 
   var MUSEUMS = [
-    {id:"teamlab-planets", name:"teamLab Planets TOKYO", area:"toyosu", category:"디지털아트", rating:4.5, reviews:62000, desc:"물·빛·거울로 걷는 몰입형 디지털 아트, 맨발 체험", duration:110},
-    {id:"ghibli", name:"지브리 미술관", area:"mitaka", category:"박물관", rating:4.6, reviews:24000, desc:"미야자키 하야오의 세계관을 담은 아기자기한 미술관, 사전예약 필수", duration:100},
-    {id:"teamlab-borderless", name:"teamLab Borderless (아자부다이 힐스)", area:"azabudai", category:"디지털아트", rating:4.4, reviews:21000, desc:"경계 없이 이어지는 빛의 설치 작품군", duration:110},
-    {id:"mori", name:"모리미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:18500, desc:"롯폰기힐스 53층, 현대미술 전시 + 전망대", duration:90},
-    {id:"kahaku", name:"국립과학박물관", area:"ueno", category:"박물관", rating:4.4, reviews:17500, desc:"공룡화석부터 우주까지, 우에노공원 내 대형 과학관", duration:100},
-    {id:"tokyo-national", name:"도쿄 국립박물관", area:"ueno", category:"박물관", rating:4.5, reviews:17000, desc:"일본 최대 규모, 국보급 소장품", duration:100},
-    {id:"national-art-center", name:"국립신미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:9800, desc:"기둥 없는 유리 외관의 대형 기획전시관", duration:80},
-    {id:"nezu", name:"네즈미술관", area:"omotesando", category:"미술관", rating:4.6, reviews:6200, desc:"고미술 소장품과 일본정원이 어우러진 공간", duration:90},
-    {id:"design-sight", name:"21_21 디자인사이트", area:"roppongi", category:"미술관", rating:4.2, reviews:4900, desc:"안도 다다오 설계, 디자인 중심 기획전", duration:70},
-    {id:"seiyo", name:"국립서양미술관", area:"ueno", category:"미술관", rating:4.4, reviews:4700, desc:"르 코르뷔지에 설계, 유네스코 세계유산", duration:80},
-    {id:"suntory", name:"산토리미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:3100, desc:"'생활 속의 미'를 테마로 한 공예·미술품", duration:70},
-    {id:"hokusai", name:"스미다 호쿠사이 미술관", area:"sumida", category:"미술관", rating:4.2, reviews:2600, desc:"우키요에 거장 호쿠사이 전문 미술관", duration:70}
+    {id:"mori", name:"모리미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:18500, desc:"롯폰기힐스 53층, 현대미술 전시 + 전망대", duration:90, feeYen:2000, feeLabel:"2,000~2,300엔 (전망대 포함)"},
+    {id:"kahaku", name:"국립과학박물관", area:"ueno", category:"박물관", rating:4.4, reviews:17500, desc:"공룡화석부터 우주까지, 우에노공원 내 대형 과학관", duration:100, feeYen:630, feeLabel:"630엔"},
+    {id:"tokyo-national", name:"도쿄 국립박물관", area:"ueno", category:"박물관", rating:4.5, reviews:17000, desc:"일본 최대 규모, 국보급 소장품", duration:100, feeYen:1000, feeLabel:"1,000엔 (특별전 별도)"},
+    {id:"samurai", name:"사무라이 뮤지엄", area:"shinjuku", category:"박물관", rating:4.5, reviews:10800, desc:"가이드 투어로 즐기는 사무라이 갑옷·무기 전시, 외국인 관광객에게 인기", duration:70, feeYen:2200, feeLabel:"2,200~2,500엔 (가이드 투어 포함)"},
+    {id:"national-art-center", name:"국립신미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:9800, desc:"기둥 없는 유리 외관의 대형 기획전시관", duration:80, feeYen:1500, feeLabel:"기획전별 상이 (약 1,500~2,200엔)"},
+    {id:"sompo", name:"솜포미술관 (SOMPO Museum of Art)", area:"shinjuku", category:"미술관", rating:4.3, reviews:5300, desc:"니시신주쿠 고층빌딩 내 미술관, 고흐 '해바라기' 상설 전시", duration:70, feeYen:1500, feeLabel:"전시별 상이 (약 1,500엔)"},
+    {id:"design-sight", name:"21_21 디자인사이트", area:"roppongi", category:"미술관", rating:4.2, reviews:4900, desc:"안도 다다오 설계, 디자인 중심 기획전", duration:70, feeYen:1400, feeLabel:"1,400엔"},
+    {id:"seiyo", name:"국립서양미술관", area:"ueno", category:"미술관", rating:4.4, reviews:4700, desc:"르 코르뷔지에 설계, 유네스코 세계유산", duration:80, feeYen:500, feeLabel:"500엔 (상설전, 특별전 별도)"},
+    {id:"suntory", name:"산토리미술관", area:"roppongi", category:"미술관", rating:4.3, reviews:3100, desc:"'생활 속의 미'를 테마로 한 공예·미술품", duration:70, feeYen:1500, feeLabel:"전시별 상이 (약 1,500엔)"},
+    {id:"shinjuku-history", name:"신주쿠 역사박물관", area:"shinjuku", category:"박물관", rating:4.0, reviews:520, desc:"에도시대부터 근대까지 신주쿠 지역의 역사를 소개하는 소규모 구립 박물관", duration:50, feeYen:300, feeLabel:"300엔"}
   ];
 
   var RESTAURANTS = {
@@ -247,111 +255,31 @@
         {name:"츠타야 티사이트 스타일 카페", rating:4.0, reviews:700, desc:"책과 함께하는 여유로운 티타임", walk:13}
       ]
     },
-    toyosu: {
-      "스시(토요스시장)": [
-        {name:"스시 다이 토요스점", rating:4.6, reviews:4200, desc:"츠키지에서 이전한 오마카세 스시 명소, 대기 필수", walk:5},
-        {name:"스시 오오노", rating:4.5, reviews:2100, desc:"장인의 손맛이 살아있는 니기리 스시", walk:5},
-        {name:"다이와스시 토요스점", rating:4.4, reviews:3000, desc:"신선한 참치가 유명한 시장 스시", walk:6},
-        {name:"우오가시니혼이치 토요스점", rating:4.2, reviews:1600, desc:"스탠딩바 스시로 부담없이 즐기는 시장 초밥", walk:6},
-        {name:"스시잔마이 토요스시장점", rating:4.1, reviews:1400, desc:"24시간 스시 체인의 시장 지점", walk:7}
+    shinjuku: {
+      "라멘": [
+        {name:"후운지 신주쿠 본점", rating:4.5, reviews:4600, desc:"진한 생선육수 츠케멘의 원조 격 명물집", walk:8},
+        {name:"멘야 무사시 신주쿠 본점", rating:4.4, reviews:3900, desc:"돈코츠교카이 라멘 붐을 일으킨 원조 매장", walk:10},
+        {name:"나기 니보시라멘 골든가이점", rating:4.2, reviews:2100, desc:"니보시(멸치) 육수 라멘 전문, 골든가이 명소", walk:12},
+        {name:"잇푸도 신주쿠점", rating:4.1, reviews:2400, desc:"하카타 돈코츠라멘 대표 체인", walk:9},
+        {name:"신주쿠역 지하 라멘거리", rating:4.0, reviews:1300, desc:"역 지하상가에 모인 라멘 맛집들", walk:3}
       ],
-      "라멘·카레": [
-        {name:"멘야 무사시 토요스점", rating:4.3, reviews:1200, desc:"진한 돈코츠쇼유 라멘", walk:8},
-        {name:"라멘 후타바 토요스점", rating:4.1, reviews:700, desc:"깔끔한 국물의 쇼유라멘 전문점", walk:7},
-        {name:"우동 마루카메 제면 토요스점", rating:4.0, reviews:1100, desc:"즉석 면 우동 셀프 체인", walk:8},
-        {name:"코코이찌방야 토요스점", rating:4.0, reviews:900, desc:"일본 국민 카레 체인, 맵기·토핑 커스텀", walk:9},
-        {name:"시장 정식당 (토요스 시장식당가)", rating:3.9, reviews:600, desc:"시장 상인들이 즐겨찾는 정식 맛집", walk:4}
-      ]
-    },
-    azabudai: {
-      "파인다이닝·바": [
-        {name:"토라노몬 힐스 텐푸라 명가", rating:4.4, reviews:1100, desc:"카운터석 오마카세 텐푸라", walk:9},
-        {name:"토라노몬 스시 카운터", rating:4.3, reviews:900, desc:"소규모 오마카세 스시야", walk:10},
-        {name:"아자부다이힐스 스카이 라운지", rating:4.3, reviews:800, desc:"높은 층고의 전망 파인다이닝 & 바", walk:4},
-        {name:"가든 테라스 기온", rating:4.2, reviews:600, desc:"일본식 정찬 코스 레스토랑", walk:7},
-        {name:"오크우드 프리미어 라운지바", rating:4.1, reviews:500, desc:"아자부다이힐스 전망 칵테일 바", walk:3}
-      ],
-      "카페·베이커리": [
-        {name:"% 아라비카 아자부다이점", rating:4.4, reviews:850, desc:"교토발 스페셜티 커피 브랜드", walk:6},
-        {name:"아자부다이힐스 마켓 베이커리", rating:4.2, reviews:1300, desc:"신상 복합시설의 인기 베이커리", walk:3},
-        {name:"블루보틀커피 토라노몬점", rating:4.2, reviews:1000, desc:"스페셜티 커피 스탠딩바", walk:8},
-        {name:"사와야 향과자점", rating:4.1, reviews:400, desc:"일본 전통 화과자와 말차", walk:11},
-        {name:"토라노몬 요코초 카페거리", rating:4.0, reviews:700, desc:"골목 안 개성있는 소규모 카페들", walk:9}
-      ]
-    },
-    omotesando: {
-      "카페·디저트": [
-        {name:"히가시야 아오야마점", rating:4.5, reviews:900, desc:"세련된 일본식 디저트와 말차", walk:8},
-        {name:"오모테산도 커피 (Omotesando Koffee)", rating:4.4, reviews:2600, desc:"미니멀한 정원 카페, 에스프레소가 유명", walk:6},
-        {name:"토라야 아오야마점", rating:4.4, reviews:1100, desc:"현대적으로 재해석한 화과자 노포", walk:10},
-        {name:"스트리머 커피 컴퍼니 오모테산도점", rating:4.2, reviews:1400, desc:"라떼아트로 유명한 스페셜티 카페", walk:7},
-        {name:"안데르센 오모테산도 본점", rating:4.1, reviews:1700, desc:"덴마크식 베이커리 원조", walk:9}
-      ],
-      "브런치·양식": [
-        {name:"라 부티크 드 조엘 로부숑", rating:4.5, reviews:1600, desc:"미슐랭 셰프의 카페 & 베이커리", walk:11},
-        {name:"아오야마 플라워 마켓 티하우스", rating:4.3, reviews:1900, desc:"꽃으로 둘러싸인 온실 카페", walk:8},
-        {name:"브런치 클럽 오모테산도", rating:4.2, reviews:800, desc:"팬케이크와 에그베네딕트가 인기", walk:6},
-        {name:"메종 카이저 오모테산도점", rating:4.1, reviews:1200, desc:"프랑스식 베이커리 카페", walk:7},
-        {name:"크레이지 피자 오모테산도점", rating:4.0, reviews:700, desc:"나폴리식 화덕피자 전문점", walk:9}
-      ]
-    },
-    sumida: {
-      "찬코나베": [
-        {name:"찬코 토모에가타", rating:4.4, reviews:1300, desc:"전 스모선수가 운영하는 원조 찬코나베집", walk:5},
-        {name:"찬코 카와사키", rating:4.3, reviews:900, desc:"료고쿠 3대 찬코나베 노포", walk:6},
-        {name:"찬코 야마모토", rating:4.2, reviews:700, desc:"깔끔한 소금맛 찬코나베가 인기", walk:8},
-        {name:"료고쿠 에도노렌 찬코 코너", rating:4.1, reviews:1500, desc:"옛 시장 건물의 찬코나베 푸드코트", walk:3},
-        {name:"찬코다이나이", rating:4.0, reviews:500, desc:"가정식 느낌의 아늑한 찬코나베집", walk:9}
-      ],
-      "스시·카페": [
-        {name:"스시 마스다 료고쿠점", rating:4.3, reviews:600, desc:"동네 사랑방 같은 스시 카운터", walk:7},
-        {name:"스미다강변 화과자점", rating:4.2, reviews:350, desc:"강변 산책과 함께 즐기는 화과자", walk:6},
-        {name:"카페 스미다호쿠사이", rating:4.1, reviews:400, desc:"미술관 인근의 조용한 북카페", walk:2},
-        {name:"스시잔마이 료고쿠점", rating:4.0, reviews:800, desc:"체인 스시로 부담없는 한끼", walk:8},
-        {name:"료고쿠 커피스탠드", rating:4.0, reviews:300, desc:"스모 선수들도 즐겨찾는 로컬 커피숍", walk:5}
-      ]
-    },
-    mitaka: {
-      "카페·양식(키치조지)": [
-        {name:"사토 니쿠텐 (고기의 사토)", rating:4.4, reviews:2400, desc:"키치조지 명물 멘치카츠·고로케 전문 정육점", walk:15},
-        {name:"커피 하우스 마메야 키치조지점", rating:4.3, reviews:700, desc:"직접 로스팅한 원두의 소규모 커피하우스", walk:14},
-        {name:"산책하는 자전거 카페 키치조지", rating:4.2, reviews:900, desc:"이노카시라공원 산책 후 들르기 좋은 카페", walk:12},
-        {name:"키치조지 오므라이스 전문점", rating:4.1, reviews:600, desc:"폭신한 계란 오므라이스가 인기", walk:16},
-        {name:"이노카시라 공원 보트하우스 카페", rating:4.0, reviews:500, desc:"연못 전망의 여유로운 카페", walk:6}
-      ],
-      "분식·간식(키치조지)": [
-        {name:"타이야키 나카무라야", rating:4.3, reviews:400, desc:"즉석에서 구워주는 전통 타이야키", walk:13},
-        {name:"키치무 카레 (Kichimu)", rating:4.3, reviews:1100, desc:"매콤한 일본식 카레 전문점", walk:15},
-        {name:"스몰토크 베이커리 키치조지", rating:4.2, reviews:500, desc:"아기자기한 동네 베이커리", walk:14},
-        {name:"하모니카요코초 간식거리", rating:4.1, reviews:800, desc:"좁은 골목의 다양한 노점 간식", walk:17},
-        {name:"미타카노모리 지브리 카페", rating:4.0, reviews:1200, desc:"미술관 인근의 아기자기한 카페", walk:3}
+      "이자카야·요코초": [
+        {name:"오모이데요코초 야키토리 골목", rating:4.3, reviews:6200, desc:"신주쿠역 서쪽 출구의 좁은 야키토리 골목, 쇼와시대 정취", walk:7},
+        {name:"토리키조쿠 신주쿠점", rating:4.1, reviews:2000, desc:"전메뉴 균일가로 유명한 대형 야키토리 체인", walk:6},
+        {name:"골든가이 바 거리", rating:4.0, reviews:3500, desc:"수백 개의 초소형 바가 모인 전설의 골목", walk:11},
+        {name:"카부키초 이자카야거리", rating:3.9, reviews:1100, desc:"다양한 선술집이 밀집한 번화가", walk:9},
+        {name:"신주쿠 다치노미 스탠딩바", rating:3.9, reviews:700, desc:"퇴근길 직장인들이 즐겨찾는 서서 마시는 바", walk:5}
       ]
     }
   };
 
-  // area pair (sorted, joined by "|") -> transit info
   var TRANSIT = {
-    "azabudai|roppongi": {mode:"walk", min:15, note:"도보 이동"},
-    "azabudai|omotesando": {mode:"subway", min:14, note:"난보쿠선→긴자선 환승"},
-    "azabudai|sumida": {mode:"subway", min:26, note:"지하철 환승 이용"},
-    "azabudai|toyosu": {mode:"subway", min:28, note:"유라쿠초선→난보쿠선 환승"},
-    "azabudai|ueno": {mode:"subway", min:25, note:"히비야선 이용, 가미야초역 도보 연결"},
-    "azabudai|mitaka": {mode:"subway", min:42, note:"지하철+JR 주오선 환승"},
-    "omotesando|roppongi": {mode:"subway", min:16, note:"히비야선→치요다선 환승"},
-    "omotesando|sumida": {mode:"subway", min:26, note:"치요다선→오에도선 환승"},
-    "omotesando|toyosu": {mode:"subway", min:34, note:"긴자선→유라쿠초선 환승"},
-    "omotesando|ueno": {mode:"subway", min:20, note:"긴자선 직통"},
-    "mitaka|omotesando": {mode:"subway", min:32, note:"JR 주오선+지하철 환승"},
-    "roppongi|sumida": {mode:"subway", min:28, note:"오에도선 직통"},
-    "roppongi|toyosu": {mode:"subway", min:35, note:"오에도선→유라쿠초선 환승"},
     "roppongi|ueno": {mode:"subway", min:22, note:"히비야선 직통"},
-    "mitaka|roppongi": {mode:"subway", min:40, note:"JR 주오선+지하철 환승"},
-    "sumida|toyosu": {mode:"subway", min:24, note:"오에도선→유라쿠초선 환승"},
-    "sumida|ueno": {mode:"subway", min:15, note:"오에도선 등 환승 이용"},
-    "mitaka|sumida": {mode:"subway", min:50, note:"JR 주오선+지하철 환승 다수"},
-    "toyosu|ueno": {mode:"subway", min:32, note:"유라쿠초선→긴자선 환승"},
-    "mitaka|toyosu": {mode:"subway", min:55, note:"JR 주오선+지하철 환승 다수"},
-    "mitaka|ueno": {mode:"subway", min:48, note:"JR 주오선 쾌속+야마노테선 환승"}
+    "shinjuku|ueno": {mode:"subway", min:25, note:"야마노테선 직통"},
+    "roppongi|shinjuku": {mode:"subway", min:17, note:"오에도선 직통"},
+    "ueno|yaesu": {mode:"subway", min:8, note:"JR 게이힌토호쿠선 등 직통 (도쿄역)"},
+    "roppongi|yaesu": {mode:"subway", min:24, note:"마루노우치선→히비야선 환승 (카스미가세키역)"},
+    "shinjuku|yaesu": {mode:"subway", min:14, note:"JR 주오선 쾌속 직통 (도쿄역)"}
   };
 
   function pairKey(a,b){ return [a,b].sort().join("|"); }
@@ -364,79 +292,87 @@
     return TRANSIT[pairKey(prev.area, next.area)] || {mode:"subway", min:30, note:"지하철 환승 이용 (예상)"};
   }
 
-  // ---- state ----
-  var state = { stops: [] };
+  // ---- state: per-day stop lists ----
+  var state = { days: {} };
+  DAYS.forEach(function(d){ state.days[d.key] = []; });
   var expanded = {};
   var activeCat = {};
+  var uidCounter = 0;
 
   function load(){
     try{
-      var raw = localStorage.getItem("tokyo-planner-stops");
-      if(raw) state.stops = JSON.parse(raw);
+      var raw = localStorage.getItem("tokyo-planner-v2");
+      if(raw){
+        var parsed = JSON.parse(raw);
+        DAYS.forEach(function(d){ if(Array.isArray(parsed[d.key])) state.days[d.key] = parsed[d.key]; });
+      }
     }catch(e){}
   }
-  function save(){
-    try{ localStorage.setItem("tokyo-planner-stops", JSON.stringify(state.stops)); }catch(e){}
-  }
+  function save(){ try{ localStorage.setItem("tokyo-planner-v2", JSON.stringify(state.days)); }catch(e){} }
 
-  function isMuseumSelected(id){ return state.stops.some(function(s){ return s.kind==="museum" && s.refId===id; }); }
-  function isRestaurantSelected(name){ return state.stops.some(function(s){ return s.kind==="restaurant" && s.refId===name; }); }
+  function isMuseumSelected(day, id){ return state.days[day].some(function(s){ return s.kind==="museum" && s.refId===id; }); }
+  function isMuseumSelectedAnyDay(id){ return DAYS.some(function(d){ return isMuseumSelected(d.key, id); }); }
+  function isRestaurantSelected(day, name){ return state.days[day].some(function(s){ return s.kind==="restaurant" && s.refId===name; }); }
 
-  function addMuseum(m){
-    if(isMuseumSelected(m.id)) return;
-    state.stops.push({uid:"m-"+m.id, kind:"museum", refId:m.id, area:m.area, name:m.name, rating:m.rating, reviews:m.reviews, duration:m.duration, catLabel:m.category});
+  function addMuseum(day, m){
+    if(isMuseumSelected(day, m.id)) return;
+    state.days[day].push({uid:"m-"+m.id+"-"+(uidCounter++), kind:"museum", refId:m.id, area:m.area, name:m.name, rating:m.rating, reviews:m.reviews, duration:m.duration, catLabel:m.category, feeYen:m.feeYen, feeLabel:m.feeLabel});
     expanded[m.id] = true;
   }
-  function removeMuseum(id){
-    state.stops = state.stops.filter(function(s){
+  function removeMuseum(day, id){
+    state.days[day] = state.days[day].filter(function(s){
       return !(s.kind==="museum" && s.refId===id) && !(s.kind==="restaurant" && s.museumId===id);
     });
   }
-  function toggleMuseum(id){
+  function toggleMuseumDay(day, id){
     var m = MUSEUMS.filter(function(x){ return x.id===id; })[0];
     if(!m) return;
-    if(isMuseumSelected(id)) removeMuseum(id); else addMuseum(m);
+    if(isMuseumSelected(day, id)) removeMuseum(day, id); else addMuseum(day, m);
     save(); renderAll();
   }
-  function toggleExpand(id){
-    expanded[id] = !expanded[id];
-    renderAll();
-  }
-  function setActiveCategory(area, cat){
-    activeCat[area] = cat;
-    renderAll();
-  }
-  function toggleRestaurant(area, cat, name, museumId){
+  function toggleExpand(id){ expanded[id] = !expanded[id]; renderAll(); }
+  function setActiveCategory(area, cat){ activeCat[area] = cat; renderAll(); }
+
+  function toggleRestaurantDay(day, area, cat, name, museumId){
     var list = (RESTAURANTS[area] && RESTAURANTS[area][cat]) || [];
     var r = list.filter(function(x){ return x.name===name; })[0];
     if(!r) return;
-    if(isRestaurantSelected(name)){
-      state.stops = state.stops.filter(function(s){ return !(s.kind==="restaurant" && s.refId===name); });
+    if(isRestaurantSelected(day, name)){
+      state.days[day] = state.days[day].filter(function(s){ return !(s.kind==="restaurant" && s.refId===name); });
     } else {
       var m = MUSEUMS.filter(function(x){ return x.id===museumId; })[0];
-      if(m && !isMuseumSelected(museumId)) addMuseum(m);
-      state.stops.push({uid:"r-"+name, kind:"restaurant", refId:name, area:area, name:name, rating:r.rating, reviews:r.reviews, duration:70, catLabel:cat, walk:r.walk, museumId:museumId});
+      if(m && !isMuseumSelected(day, museumId)) addMuseum(day, m);
+      state.days[day].push({uid:"r-"+name+"-"+(uidCounter++), kind:"restaurant", refId:name, area:area, name:name, rating:r.rating, reviews:r.reviews, duration:70, catLabel:cat, walk:r.walk, museumId:museumId});
     }
     save(); renderAll();
   }
-  function moveStop(uid, dir){
-    var i = state.stops.findIndex(function(s){ return s.uid===uid; });
+
+  function addHotel(day){
+    state.days[day].push({uid:"h-"+(uidCounter++), kind:"hotel", refId:"hotel", area:HOTEL.area, name:HOTEL.name, duration:HOTEL.duration});
+    save(); renderAll();
+  }
+  function moveStop(day, uid, dir){
+    var arr = state.days[day];
+    var i = arr.findIndex(function(s){ return s.uid===uid; });
     var j = i + dir;
-    if(i<0 || j<0 || j>=state.stops.length) return;
-    var tmp = state.stops[i]; state.stops[i]=state.stops[j]; state.stops[j]=tmp;
+    if(i<0 || j<0 || j>=arr.length) return;
+    var tmp = arr[i]; arr[i]=arr[j]; arr[j]=tmp;
     save(); renderAll();
   }
-  function removeStop(uid){
-    var s = state.stops.filter(function(x){ return x.uid===uid; })[0];
+  function removeStop(day, uid){
+    var s = state.days[day].filter(function(x){ return x.uid===uid; })[0];
     if(!s) return;
-    if(s.kind==="museum") removeMuseum(s.refId);
-    else state.stops = state.stops.filter(function(x){ return x.uid!==uid; });
+    if(s.kind==="museum") removeMuseum(day, s.refId);
+    else state.days[day] = state.days[day].filter(function(x){ return x.uid!==uid; });
     save(); renderAll();
   }
-  function clearAll(){
-    state.stops = [];
-    save(); renderAll();
+  function updateDuration(day, uid, val){
+    var s = state.days[day].filter(function(x){ return x.uid===uid; })[0];
+    if(!s) return;
+    s.duration = parseInt(val,10);
+    save(); renderItinerary();
   }
+  function clearDay(day){ state.days[day] = []; save(); renderAll(); }
 
   function esc(s){ return String(s).replace(/'/g,"\\'"); }
   function fmtReviews(n){ return n>=1000 ? (Math.round(n/100)/10)+"k" : String(n); }
@@ -453,12 +389,27 @@
     if(mid) url += "&waypoints=" + mid;
     return url;
   }
+  function fmtClock(min){
+    min = ((min % 1440) + 1440) % 1440;
+    var h = Math.floor(min/60), m = min%60;
+    return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+  }
+  function durOptions(sel){
+    return DUR_OPTS.map(function(v){ return '<option value="'+v+'"'+(v===sel?' selected':'')+'>'+v+'분</option>'; }).join("");
+  }
+
+  function renderHotel(){
+    var wrap = document.getElementById("hotelPills");
+    wrap.innerHTML = DAYS.map(function(d){
+      return '<button type="button" class="day-pill plain" title="클릭할 때마다 해당 날짜에 숙소가 추가돼요" onclick="App.addHotel(\''+d.key+'\')">+ '+d.short+'</button>';
+    }).join("");
+  }
 
   function renderMuseums(){
     var grid = document.getElementById("museumGrid");
     var sorted = MUSEUMS.slice().sort(function(a,b){ return b.reviews - a.reviews; });
     grid.innerHTML = sorted.map(function(m, idx){
-      var sel = isMuseumSelected(m.id);
+      var sel = isMuseumSelectedAnyDay(m.id);
       var isOpen = !!expanded[m.id];
       var area = m.area;
       var cats = Object.keys(RESTAURANTS[area] || {});
@@ -471,11 +422,19 @@
       }).join("");
 
       var itemsHtml = rlist.map(function(r){
-        var rsel = isRestaurantSelected(r.name);
-        return '<div class="r-item" data-selected="'+(rsel?1:0)+'">'
+        var pills = DAYS.map(function(d){
+          var on = isRestaurantSelected(d.key, r.name);
+          return '<button type="button" class="day-pill" data-on="'+(on?1:0)+'" onclick="event.preventDefault();App.toggleRestaurantDay(\''+d.key+'\',\''+esc(area)+'\',\''+esc(curCat)+'\',\''+esc(r.name)+'\',\''+esc(m.id)+'\')">'+d.short+'</button>';
+        }).join("");
+        return '<div class="r-item" data-selected="'+(isRestaurantSelected(DAYS[0].key,r.name)||isRestaurantSelected(DAYS[1].key,r.name)||isRestaurantSelected(DAYS[2].key,r.name)?1:0)+'">'
           + '<div class="r-main"><div class="r-name">'+r.name+'</div><div class="r-meta">★'+r.rating.toFixed(1)+' · 리뷰 '+fmtReviews(r.reviews)+'+ · 도보 '+r.walk+'분 · '+r.desc+'</div></div>'
-          + '<button type="button" class="r-add" onclick="event.preventDefault();App.toggleRestaurant(\''+esc(area)+'\',\''+esc(curCat)+'\',\''+esc(r.name)+'\',\''+esc(m.id)+'\')">'+(rsel?'✓ 추가됨':'+ 추가')+'</button>'
+          + '<div class="day-pills">'+pills+'</div>'
           + '</div>';
+      }).join("");
+
+      var dayPills = DAYS.map(function(d){
+        var on = isMuseumSelected(d.key, m.id);
+        return '<button type="button" class="day-pill" data-on="'+(on?1:0)+'" onclick="event.preventDefault();event.stopPropagation();App.toggleMuseumDay(\''+d.key+'\',\''+esc(m.id)+'\')">'+d.short+'</button>';
       }).join("");
 
       return '<details class="museum" data-selected="'+(sel?1:0)+'"'+(isOpen?' open':'')+'>'
@@ -484,7 +443,8 @@
         +     '<div class="m-rating">★'+m.rating.toFixed(1)+'<br><small>'+fmtReviews(m.reviews)+'+ 리뷰</small></div></div>'
         +   '<div class="m-tags"><span class="tag area">'+AREA_LABEL[area]+'</span><span class="tag cat">'+m.category+'</span></div>'
         +   '<div class="m-desc">'+m.desc+'</div>'
-        +   '<button type="button" class="add-btn" onclick="event.preventDefault();event.stopPropagation();App.toggleMuseum(\''+esc(m.id)+'\')">'+(sel?'✓ 일정에 추가됨':'+ 일정에 추가')+'</button>'
+        +   '<div class="m-fee">🎫 '+m.feeLabel+'</div>'
+        +   '<div class="day-pills">'+dayPills+'</div>'
         +   '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'
         + '</summary>'
         + '<div class="panel"><div class="panel-note">'+AREA_LABEL[area]+' 근처 맛집 · 메뉴별 구글 평점 상위 5개</div>'
@@ -495,50 +455,48 @@
     }).join("");
   }
 
-  function renderItinerary(){
-    var stops = state.stops;
-    document.getElementById("stopCountHint").textContent = stops.length ? stops.length+"개 장소" : "";
-    var body = document.getElementById("itinBody");
-
-    if(stops.length === 0){
-      body.innerHTML = '<div class="empty-state">위에서 미술관을 선택하면 여기에 일정이 만들어져요.</div>';
-      return;
-    }
-
-    var startVal = document.getElementById("startTime").value || "09:30";
+  function renderDayItinerary(d){
+    var stops = state.days[d.key];
+    var startEl = document.getElementById("start-"+d.key);
+    var startVal = (startEl && startEl.value) || "09:00";
     var parts = startVal.split(":");
-    var clock = parseInt(parts[0],10)*60 + parseInt(parts[1],10);
-    var totalTransit = 0;
+    var startClock = parseInt(parts[0],10)*60 + parseInt(parts[1],10);
+    var clock = startClock;
+    var totalTransit = 0, totalFee = 0;
+    var museumCount=0, restaurantCount=0, hotelCount=0;
 
     var rows = [];
     var routeChips = [];
 
     stops.forEach(function(s, i){
-      var startClock = clock;
-      var endClock = clock + s.duration;
-      var badgeClass = s.kind==="museum" ? "museum-b" : "restaurant-b";
-      var badgeText = s.kind==="museum" ? s.catLabel : "식당 · "+s.catLabel;
+      var stStart = clock;
+      clock = clock + s.duration;
+      var dotClass = s.kind==="museum" ? "museum-d" : (s.kind==="restaurant" ? "restaurant-d" : "hotel-d");
+      var badgeClass = s.kind==="museum" ? "museum-b" : (s.kind==="restaurant" ? "restaurant-b" : "hotel-b");
+      var badgeText = s.kind==="museum" ? s.catLabel : (s.kind==="restaurant" ? "식당 · "+s.catLabel : "숙소");
+      if(s.kind==="museum"){ museumCount++; totalFee += (s.feeYen||0); }
+      else if(s.kind==="restaurant"){ restaurantCount++; } else { hotelCount++; }
+
+      var metaBits = [AREA_LABEL[s.area]];
+      if(s.rating) metaBits.push("★"+s.rating.toFixed(1)+" ("+fmtReviews(s.reviews)+"+)");
+      if(s.feeLabel) metaBits.push("🎫 "+s.feeLabel);
 
       rows.push(
         '<div class="stop-row">'
-        + '<div class="stop-time">'+fmtClock(startClock)+'</div>'
+        + '<div class="stop-time">'+fmtClock(stStart)+'</div>'
         + '<div class="stop-card"><div class="stop-info">'
         +   '<span class="badge '+badgeClass+'">'+badgeText+'</span>'
         +   '<div class="stop-name">'+(i+1)+'. '+s.name+'</div>'
-        +   '<div class="stop-sub">'+AREA_LABEL[s.area]+' · 약 '+s.duration+'분 · ★'+s.rating.toFixed(1)+' ('+fmtReviews(s.reviews)+'+)</div>'
+        +   '<div class="stop-sub">'+metaBits.join(' · ')+' · <select class="dur-select" onchange="App.updateDuration(\''+d.key+'\',\''+s.uid+'\',this.value)">'+durOptions(s.duration)+'</select></div>'
         + '</div>'
         + '<div class="stop-actions">'
-        +   '<button type="button" class="icon-btn" title="위로" onclick="App.moveStop(\''+s.uid+'\',-1)" '+(i===0?'disabled':'')+'>▲</button>'
-        +   '<button type="button" class="icon-btn" title="아래로" onclick="App.moveStop(\''+s.uid+'\',1)" '+(i===stops.length-1?'disabled':'')+'>▼</button>'
-        +   '<button type="button" class="icon-btn" title="삭제" onclick="App.removeStop(\''+s.uid+'\')">✕</button>'
+        +   '<button type="button" class="icon-btn" title="위로" onclick="App.moveStop(\''+d.key+'\',\''+s.uid+'\',-1)" '+(i===0?'disabled':'')+'>▲</button>'
+        +   '<button type="button" class="icon-btn" title="아래로" onclick="App.moveStop(\''+d.key+'\',\''+s.uid+'\',1)" '+(i===stops.length-1?'disabled':'')+'>▼</button>'
+        +   '<button type="button" class="icon-btn" title="삭제" onclick="App.removeStop(\''+d.key+'\',\''+s.uid+'\')">✕</button>'
         + '</div></div></div>'
       );
 
-      routeChips.push(
-        '<div class="route-chip"><div class="route-dot '+(s.kind==="museum"?"museum-d":"restaurant-d")+'">'+(i+1)+'</div><div class="route-label">'+s.name+'</div></div>'
-      );
-
-      clock = endClock;
+      routeChips.push('<div class="route-chip"><div class="route-dot '+dotClass+'">'+(i+1)+'</div><div class="route-label">'+s.name+'</div></div>');
 
       if(i < stops.length - 1){
         var t = getTransit(s, stops[i+1]);
@@ -553,47 +511,62 @@
       }
     });
 
-    var totalMin = clock - (parseInt(parts[0],10)*60 + parseInt(parts[1],10));
-    var museumCount = stops.filter(function(s){return s.kind==="museum";}).length;
-    var restaurantCount = stops.filter(function(s){return s.kind==="restaurant";}).length;
-
     var route = fullRouteUrl(stops);
+    var body =
+      '<div class="day-block-head"><h3>'+d.label+'</h3>'
+      + '<div class="day-controls">'
+      +   '<label>출발 시각 <input type="time" id="start-'+d.key+'" value="'+startVal+'" onchange="App.renderItinerary()"></label>'
+      +   '<button class="btn-ghost" onclick="App.clearDay(\''+d.key+'\')">이 날 초기화</button>'
+      + '</div></div>';
 
-    body.innerHTML =
+    if(stops.length===0){
+      body += '<div class="empty-state">위에서 숙소·미술관을 이 날짜로 추가하면 일정이 만들어져요.</div>';
+      document.getElementById("day-"+d.key).innerHTML = body;
+      return;
+    }
+
+    body +=
       '<div class="stat-row">'
-      + '<div><div class="k">장소</div><div class="v">미술관 '+museumCount+' · 식당 '+restaurantCount+'</div></div>'
+      + '<div><div class="k">장소</div><div class="v">미술관'+museumCount+' 식당'+restaurantCount+' 숙소'+hotelCount+'</div></div>'
       + '<div><div class="k">예상 종료</div><div class="v">'+fmtClock(clock)+'</div></div>'
       + '<div><div class="k">총 이동시간</div><div class="v">'+totalTransit+'분</div></div>'
+      + '<div><div class="k">예상 입장료</div><div class="v">'+totalFee.toLocaleString('ko-KR')+'엔</div></div>'
       + '</div>'
       + '<div class="route-diagram">'+routeChips.join("")+'</div>'
       + rows.join("")
-      + (route ? '<a class="maps-btn" href="'+route+'" target="_blank" rel="noopener">🗺️ 전체 동선 구글 지도에서 보기</a>' : '');
+      + (route ? '<a class="maps-btn" href="'+route+'" target="_blank" rel="noopener">🗺️ 이 날 동선 구글 지도에서 보기</a>' : '');
+
+    document.getElementById("day-"+d.key).innerHTML = body;
   }
 
-  function fmtClock(min){
-    min = ((min % 1440) + 1440) % 1440;
-    var h = Math.floor(min/60), m = min%60;
-    return (h<10?"0":"")+h+":"+(m<10?"0":"")+m;
+  function renderItinerary(){
+    var wrap = document.getElementById("itinBody");
+    if(!document.getElementById("day-"+DAYS[0].key)){
+      wrap.innerHTML = DAYS.map(function(d){ return '<div class="day-block" id="day-'+d.key+'"></div>'; }).join("");
+    }
+    DAYS.forEach(renderDayItinerary);
   }
 
   function renderAll(){
+    renderHotel();
     renderMuseums();
     renderItinerary();
   }
-
-  document.getElementById("startTime").addEventListener("input", renderItinerary);
-  document.getElementById("clearBtn").addEventListener("click", clearAll);
 
   load();
   renderAll();
 
   window.App = {
-    toggleMuseum: toggleMuseum,
+    toggleMuseumDay: toggleMuseumDay,
     toggleExpand: toggleExpand,
     setActiveCategory: setActiveCategory,
-    toggleRestaurant: toggleRestaurant,
+    toggleRestaurantDay: toggleRestaurantDay,
+    addHotel: addHotel,
     moveStop: moveStop,
-    removeStop: removeStop
+    removeStop: removeStop,
+    updateDuration: updateDuration,
+    clearDay: clearDay,
+    renderItinerary: renderItinerary
   };
 })();
 </script>

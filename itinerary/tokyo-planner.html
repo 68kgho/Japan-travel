@@ -18,6 +18,8 @@
     --line:#E3DAC3;
     --shadow: 0 1px 2px rgba(32,36,43,0.05), 0 8px 24px -12px rgba(32,36,43,0.18);
     --radius:12px;
+    --grain: rgba(32,36,43,0.05);
+    --wave-bg: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60"%3E%3Cpath d="M0,32 C12.5,14 37.5,14 50,32 C62.5,50 87.5,50 100,32 C112.5,14 137.5,14 150,32 C162.5,50 187.5,50 200,32" fill="none" stroke="%232C4A6E" stroke-width="1.6" opacity="0.4"/%3E%3Cpath d="M0,46 C12.5,32 37.5,32 50,46 C62.5,60 87.5,60 100,46 C112.5,32 137.5,32 150,46 C162.5,60 187.5,60 200,46" fill="none" stroke="%232C4A6E" stroke-width="1.6" opacity="0.22"/%3E%3C/svg%3E');
   }
   @media (prefers-color-scheme: dark){
     :root:not([data-theme="light"]){
@@ -29,6 +31,8 @@
       --gold:#D8BC71; --gold-soft:#3A3220;
       --line:#323942;
       --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+      --grain: rgba(236,232,220,0.05);
+      --wave-bg: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60"%3E%3Cpath d="M0,32 C12.5,14 37.5,14 50,32 C62.5,50 87.5,50 100,32 C112.5,14 137.5,14 150,32 C162.5,50 187.5,50 200,32" fill="none" stroke="%2389ACD6" stroke-width="1.6" opacity="0.4"/%3E%3Cpath d="M0,46 C12.5,32 37.5,32 50,46 C62.5,60 87.5,60 100,46 C112.5,32 137.5,32 150,46 C162.5,60 187.5,60 200,46" fill="none" stroke="%2389ACD6" stroke-width="1.6" opacity="0.22"/%3E%3C/svg%3E');
     }
   }
   :root[data-theme="dark"]{
@@ -40,11 +44,22 @@
     --gold:#D8BC71; --gold-soft:#3A3220;
     --line:#323942;
     --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px -12px rgba(0,0,0,0.5);
+    --grain: rgba(236,232,220,0.05);
+    --wave-bg: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 200 60"%3E%3Cpath d="M0,32 C12.5,14 37.5,14 50,32 C62.5,50 87.5,50 100,32 C112.5,14 137.5,14 150,32 C162.5,50 187.5,50 200,32" fill="none" stroke="%2389ACD6" stroke-width="1.6" opacity="0.4"/%3E%3Cpath d="M0,46 C12.5,32 37.5,32 50,46 C62.5,60 87.5,60 100,46 C112.5,32 137.5,32 150,46 C162.5,60 187.5,60 200,46" fill="none" stroke="%2389ACD6" stroke-width="1.6" opacity="0.22"/%3E%3C/svg%3E');
   }
 
   *{box-sizing:border-box;}
-  body{background:var(--bg); color:var(--ink); font-family:'Noto Sans KR',-apple-system,sans-serif; padding-inline:16px; padding-block:36px; line-height:1.5;}
-  .page{max-width:920px; margin-inline:auto;}
+  body{
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(circle at 1px 1px, var(--grain) 1px, transparent 0),
+      var(--wave-bg);
+    background-size: 5px 5px, 300px auto;
+    background-repeat: repeat, repeat-x;
+    background-position: 0 0, center bottom;
+    color:var(--ink); font-family:'Noto Sans KR',-apple-system,sans-serif; padding-inline:16px; padding-block:36px; line-height:1.5;
+  }
+  .page{max-width:1180px; margin-inline:auto;}
   h1,h2,h3{font-family:'Noto Serif KR',serif; text-wrap:balance; margin:0;}
   button{font-family:inherit; cursor:pointer;}
   a{color:inherit;}
@@ -76,8 +91,25 @@
   button.day-pill[data-on="1"]{background:var(--gold); border-color:var(--gold); color:var(--surface);}
   .day-pill.plain{border-color:var(--line); color:var(--ink-soft);}
 
+  /* museum + menu preview layout */
+  .museum-layout{display:flex; gap:20px; align-items:flex-start;}
+  .menu-preview{flex:0 0 300px; position:sticky; top:16px; background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:18px; min-height:140px;}
+  .mp-empty{color:var(--ink-faint); font-size:13px; text-align:center; padding:34px 8px; line-height:1.7;}
+  .mp-name{font-size:16px; font-weight:700; font-family:'Noto Serif KR',serif;}
+  .mp-meta{font-size:11.8px; color:var(--ink-soft); margin-top:4px;}
+  .mp-dish{display:flex; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line);}
+  .mp-dish:first-of-type{border-top:none; padding-top:14px;}
+  .mp-dish-icon{flex:none; width:52px; height:52px; border-radius:10px; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--accent);}
+  .mp-dish-name{font-size:13px; font-weight:700; color:var(--ink);}
+  .mp-dish-price{font-size:12.5px; font-weight:700; color:var(--vermillion); margin-top:2px; font-variant-numeric:tabular-nums;}
+  .mp-note{font-size:10.6px; color:var(--ink-faint); margin-top:12px; padding-top:10px; border-top:1px dashed var(--line); line-height:1.5;}
+  @media (max-width:860px){
+    .museum-layout{flex-direction:column;}
+    .menu-preview{position:static; width:100%; flex:none;}
+  }
+
   /* museum cards */
-  .museum-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px;}
+  .museum-grid{flex:1; min-width:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px;}
   details.museum{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;}
   details.museum[data-selected="1"]{border-color:var(--accent); box-shadow:0 0 0 1.5px var(--accent), var(--shadow);}
   summary.museum-head{list-style:none; cursor:pointer; padding:14px 14px 12px; display:flex; flex-direction:column; gap:8px; position:relative;}
@@ -107,7 +139,9 @@
   .r-list{display:flex; flex-direction:column; gap:8px;}
   .r-item{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:9px 11px; flex-wrap:wrap;}
   .r-item[data-selected="1"]{border-color:var(--good); background:var(--good-soft);}
-  .r-main{min-width:0; flex:1 1 180px;}
+  .r-main{min-width:0; flex:1 1 180px; cursor:pointer;}
+  .r-main:hover .r-name{text-decoration:underline; text-decoration-color:var(--accent);}
+  .r-badge-top{display:inline-block; font-size:10px; font-weight:700; color:var(--surface); background:var(--accent); padding:1px 7px; border-radius:100px; margin-right:6px; vertical-align:middle;}
   .r-name{font-size:13.3px; font-weight:700; color:var(--ink);}
   .r-meta{font-size:11.6px; color:var(--ink-soft); margin-top:2px;}
 
@@ -189,7 +223,10 @@
     <h2>미술관·박물관 선택</h2>
     <div class="hint">구글 리뷰 많은 순 정렬 · 요금·개관시간·특별전 표시</div>
   </div>
-  <div class="museum-grid" id="museumGrid"></div>
+  <div class="museum-layout">
+    <aside class="menu-preview" id="menuPreview"><div class="mp-empty">🍽️<br>식당 이름을 클릭하면<br>대표 메뉴 3가지가<br>여기에 표시돼요</div></aside>
+    <div class="museum-grid" id="museumGrid"></div>
+  </div>
 
   <div class="sec-head"><h2>나의 일정</h2></div>
   <div id="itinBody"></div>
@@ -241,66 +278,66 @@
   var RESTAURANTS = {
     ueno: {
       "라멘·돈카츠": [
-        {name:"규카츠 모토무라 우에노 오카치마치 본점", rating:4.4, reviews:5100, desc:"바삭한 규카츠를 개인 화로에 직접 구워먹는 명물집", walk:9},
-        {name:"이치란 우에노점", rating:4.3, reviews:3200, desc:"1인 부스석 돈코츠라멘 체인, 맛 커스터마이징", walk:6},
-        {name:"카츠쿠라 우에노점", rating:4.3, reviews:1800, desc:"두툼한 등심돈카츠와 양배추 무한리필", walk:7},
-        {name:"잇푸도 우에노점", rating:4.2, reviews:2600, desc:"하카타 돈코츠라멘 대표 체인", walk:8},
-        {name:"멘도 이와모토야 아메요코점", rating:4.1, reviews:900, desc:"아메요코 시장 골목의 니보시 라멘 전문점", walk:5}
+        {name:"규카츠 모토무라 우에노 오카치마치 본점", rating:4.4, reviews:5100, desc:"바삭한 규카츠를 개인 화로에 직접 구워먹는 명물집", walk:9, icon:"katsu", menu:[{name:"규카츠 정식 (150g)",price:1958},{name:"치즈 규카츠 정식",price:2408},{name:"규카츠 카레 세트",price:2178}]},
+        {name:"이치란 우에노점", rating:4.3, reviews:3200, desc:"1인 부스석 돈코츠라멘 체인, 맛 커스터마이징", walk:6, icon:"noodle", menu:[{name:"이치란 라멘 (돈코츠)",price:980},{name:"차슈 토핑 추가",price:1290},{name:"교자 (5개)",price:290}]},
+        {name:"카츠쿠라 우에노점", rating:4.3, reviews:1800, desc:"두툼한 등심돈카츠와 양배추 무한리필", walk:7, icon:"katsu", menu:[{name:"등심 돈카츠 정식",price:1958},{name:"히레카츠 정식",price:2068},{name:"미니 돈카츠+소바 세트",price:1848}]},
+        {name:"잇푸도 우에노점", rating:4.2, reviews:2600, desc:"하카타 돈코츠라멘 대표 체인", walk:8, icon:"noodle", menu:[{name:"시로마루 모토아지 라멘",price:890},{name:"아카마루 신아지 라멘",price:990},{name:"차슈멘",price:1290}]},
+        {name:"멘도 이와모토야 아메요코점", rating:4.1, reviews:900, desc:"아메요코 시장 골목의 니보시 라멘 전문점", walk:5, icon:"noodle", menu:[{name:"니보시 라멘",price:850},{name:"토쿠세이 니보시라멘",price:1050},{name:"아지타마 토핑",price:150}]}
       ],
       "스시·이자카야": [
-        {name:"스시노미도리 우에노점", rating:4.3, reviews:4400, desc:"가성비 좋은 회전스시 인기 체인, 대기 필수", walk:7},
-        {name:"스시잔마이 우에노점", rating:4.2, reviews:3300, desc:"24시간 운영하는 대형 스시 체인", walk:10},
-        {name:"우오가시니혼이치 우에노점", rating:4.1, reviews:1500, desc:"서서 먹는 스탠딩 스시바, 신선한 제철 회", walk:8},
-        {name:"아메요코 다치노미 골목", rating:4.0, reviews:1200, desc:"스탠딩바가 모여있는 서민 이자카야 거리", walk:4},
-        {name:"우오베 우에노점", rating:4.0, reviews:1100, desc:"터치패널 주문 고속 회전스시", walk:9}
+        {name:"스시노미도리 우에노점", rating:4.3, reviews:4400, desc:"가성비 좋은 회전스시 인기 체인, 대기 필수", walk:7, icon:"sushi", menu:[{name:"모듬 니기리 10피스",price:2980},{name:"참치 오토로 니기리",price:680},{name:"성게 니기리",price:780}]},
+        {name:"스시잔마이 우에노점", rating:4.2, reviews:3300, desc:"24시간 운영하는 대형 스시 체인", walk:10, icon:"sushi", menu:[{name:"잔마이 스페셜 세트",price:3278},{name:"참치 3종 모듬",price:1958},{name:"연어알 군칸",price:480}]},
+        {name:"우오가시니혼이치 우에노점", rating:4.1, reviews:1500, desc:"서서 먹는 스탠딩 스시바, 신선한 제철 회", walk:8, icon:"sushi", menu:[{name:"오마카세 니기리 8피스",price:2500},{name:"제철 회 모듬",price:1800},{name:"생맥주",price:480}]},
+        {name:"아메요코 다치노미 골목", rating:4.0, reviews:1200, desc:"스탠딩바가 모여있는 서민 이자카야 거리", walk:4, icon:"skewer", menu:[{name:"모듬 꼬치구이 5종",price:1200},{name:"하이볼",price:450},{name:"사시미 모듬",price:980}]},
+        {name:"우오베 우에노점", rating:4.0, reviews:1100, desc:"터치패널 주문 고속 회전스시", walk:9, icon:"sushi", menu:[{name:"터치패널 니기리 2피스",price:170},{name:"참치마요 군칸",price:130},{name:"연어 니기리",price:150}]}
       ]
     },
     roppongi: {
       "와규·로바타야키": [
-        {name:"롯폰기 우카이테이", rating:4.6, reviews:1400, desc:"철판구이 파인다이닝, 특별한 날 추천", walk:10},
-        {name:"이나카야 롯폰기점", rating:4.5, reviews:3800, desc:"화로 앞에서 즉석 구이를 던져주는 명물 로바타야키", walk:8},
-        {name:"스테이크랜드 하나마사 롯폰기점", rating:4.4, reviews:2200, desc:"가성비 좋은 두꺼운 스테이크 전문점", walk:6},
-        {name:"곤파치 니시아자부점", rating:4.3, reviews:5600, desc:"영화 '킬빌' 배경으로 유명한 이자카야", walk:12},
-        {name:"아자부주반 소바처", rating:4.2, reviews:800, desc:"정갈한 수제 소바 전문점", walk:11}
+        {name:"롯폰기 우카이테이", rating:4.6, reviews:1400, desc:"철판구이 파인다이닝, 특별한 날 추천", walk:10, icon:"meat", menu:[{name:"와규 철판구이 코스",price:16500},{name:"랍스터 철판구이",price:8800},{name:"제철 야채구이",price:3300}]},
+        {name:"이나카야 롯폰기점", rating:4.5, reviews:3800, desc:"화로 앞에서 즉석 구이를 던져주는 명물 로바타야키", walk:8, icon:"skewer", menu:[{name:"모듬 꼬치구이 (10종)",price:4400},{name:"소금구이 은대구",price:2200},{name:"생맥주",price:900}]},
+        {name:"스테이크랜드 하나마사 롯폰기점", rating:4.4, reviews:2200, desc:"가성비 좋은 두꺼운 스테이크 전문점", walk:6, icon:"meat", menu:[{name:"안심 스테이크 200g",price:2980},{name:"채끝 스테이크 300g",price:3980},{name:"햄버그 스테이크",price:1580}]},
+        {name:"곤파치 니시아자부점", rating:4.3, reviews:5600, desc:"영화 '킬빌' 배경으로 유명한 이자카야", walk:12, icon:"skewer", menu:[{name:"소바 (냉/온)",price:1450},{name:"모듬 꼬치구이",price:2800},{name:"두부 사라다",price:980}]},
+        {name:"아자부주반 소바처", rating:4.2, reviews:800, desc:"정갈한 수제 소바 전문점", walk:11, icon:"noodle", menu:[{name:"자루소바",price:1200},{name:"텐푸라 소바",price:2100},{name:"소바 정식",price:2400}]}
       ],
       "카페·디저트": [
-        {name:"토라야 아카사카점", rating:4.5, reviews:1300, desc:"400년 전통 화과자 노포, 양갱이 시그니처", walk:9},
-        {name:"블루보틀커피 롯폰기점", rating:4.3, reviews:1900, desc:"스페셜티 원두의 미국식 스탠딩 카페", walk:7},
-        {name:"아자부다이 힐스 마켓 카페", rating:4.2, reviews:1100, desc:"신상 복합시설 내 트렌디 카페", walk:10},
-        {name:"롯폰기힐스 카페 66", rating:4.1, reviews:900, desc:"모리타워 전망 카페, 야경 명소", walk:3},
-        {name:"츠타야 티사이트 스타일 카페", rating:4.0, reviews:700, desc:"책과 함께하는 여유로운 티타임", walk:13}
+        {name:"토라야 아카사카점", rating:4.5, reviews:1300, desc:"400년 전통 화과자 노포, 양갱이 시그니처", walk:9, icon:"dessert", menu:[{name:"양갱 (오구라)",price:410},{name:"말차 세트",price:1200},{name:"모나카",price:280}]},
+        {name:"블루보틀커피 롯폰기점", rating:4.3, reviews:1900, desc:"스페셜티 원두의 미국식 스탠딩 카페", walk:7, icon:"coffee", menu:[{name:"뉴올리언스 아이스커피",price:680},{name:"카페라떼",price:650},{name:"드립커피",price:600}]},
+        {name:"아자부다이 힐스 마켓 카페", rating:4.2, reviews:1100, desc:"신상 복합시설 내 트렌디 카페", walk:10, icon:"coffee", menu:[{name:"스페셜티 라떼",price:720},{name:"크루아상",price:480},{name:"콜드브루",price:680}]},
+        {name:"롯폰기힐스 카페 66", rating:4.1, reviews:900, desc:"모리타워 전망 카페, 야경 명소", walk:3, icon:"coffee", menu:[{name:"전망 세트 (커피+케이크)",price:1600},{name:"카푸치노",price:700},{name:"치즈케이크",price:850}]},
+        {name:"츠타야 티사이트 스타일 카페", rating:4.0, reviews:700, desc:"책과 함께하는 여유로운 티타임", walk:13, icon:"dessert", menu:[{name:"말차 티라미수",price:850},{name:"북카페 블렌드",price:600},{name:"스콘 세트",price:750}]}
       ]
     },
     shinjuku: {
       "라멘": [
-        {name:"후운지 신주쿠 본점", rating:4.5, reviews:4600, desc:"진한 생선육수 츠케멘의 원조 격 명물집", walk:8},
-        {name:"멘야 무사시 신주쿠 본점", rating:4.4, reviews:3900, desc:"돈코츠교카이 라멘 붐을 일으킨 원조 매장", walk:10},
-        {name:"나기 니보시라멘 골든가이점", rating:4.2, reviews:2100, desc:"니보시(멸치) 육수 라멘 전문, 골든가이 명소", walk:12},
-        {name:"잇푸도 신주쿠점", rating:4.1, reviews:2400, desc:"하카타 돈코츠라멘 대표 체인", walk:9},
-        {name:"신주쿠역 지하 라멘거리", rating:4.0, reviews:1300, desc:"역 지하상가에 모인 라멘 맛집들", walk:3}
+        {name:"후운지 신주쿠 본점", rating:4.5, reviews:4600, desc:"진한 생선육수 츠케멘의 원조 격 명물집", walk:8, icon:"noodle", menu:[{name:"츠케멘 (중)",price:950},{name:"츠케멘 (대)",price:1050},{name:"교자",price:350}]},
+        {name:"멘야 무사시 신주쿠 본점", rating:4.4, reviews:3900, desc:"돈코츠교카이 라멘 붐을 일으킨 원조 매장", walk:10, icon:"noodle", menu:[{name:"무사시 라멘",price:1050},{name:"교카이 츠케멘",price:1150},{name:"차슈 토핑",price:300}]},
+        {name:"나기 니보시라멘 골든가이점", rating:4.2, reviews:2100, desc:"니보시(멸치) 육수 라멘 전문, 골든가이 명소", walk:12, icon:"noodle", menu:[{name:"니보시 라멘",price:900},{name:"블랙 니보시 라멘",price:980},{name:"챠슈멘",price:1250}]},
+        {name:"잇푸도 신주쿠점", rating:4.1, reviews:2400, desc:"하카타 돈코츠라멘 대표 체인", walk:9, icon:"noodle", menu:[{name:"시로마루 모토아지 라멘",price:890},{name:"명란 크림 라멘",price:1150},{name:"교자",price:290}]},
+        {name:"신주쿠역 지하 라멘거리", rating:4.0, reviews:1300, desc:"역 지하상가에 모인 라멘 맛집들", walk:3, icon:"noodle", menu:[{name:"쇼유 라멘",price:850},{name:"미소 라멘",price:900},{name:"챠슈멘",price:1150}]}
       ],
       "이자카야·요코초": [
-        {name:"오모이데요코초 야키토리 골목", rating:4.3, reviews:6200, desc:"신주쿠역 서쪽 출구의 좁은 야키토리 골목, 쇼와시대 정취", walk:7},
-        {name:"토리키조쿠 신주쿠점", rating:4.1, reviews:2000, desc:"전메뉴 균일가로 유명한 대형 야키토리 체인", walk:6},
-        {name:"골든가이 바 거리", rating:4.0, reviews:3500, desc:"수백 개의 초소형 바가 모인 전설의 골목", walk:11},
-        {name:"카부키초 이자카야거리", rating:3.9, reviews:1100, desc:"다양한 선술집이 밀집한 번화가", walk:9},
-        {name:"신주쿠 다치노미 스탠딩바", rating:3.9, reviews:700, desc:"퇴근길 직장인들이 즐겨찾는 서서 마시는 바", walk:5}
+        {name:"오모이데요코초 야키토리 골목", rating:4.3, reviews:6200, desc:"신주쿠역 서쪽 출구의 좁은 야키토리 골목, 쇼와시대 정취", walk:7, icon:"skewer", menu:[{name:"모듬 야키토리 5꼬치",price:1000},{name:"하이볼",price:500},{name:"닭껍질 꼬치",price:180}]},
+        {name:"토리키조쿠 신주쿠점", rating:4.1, reviews:2000, desc:"전메뉴 균일가로 유명한 대형 야키토리 체인", walk:6, icon:"skewer", menu:[{name:"전 메뉴 균일가 꼬치",price:298},{name:"생맥주",price:298},{name:"명란마요 오니기리",price:298}]},
+        {name:"골든가이 바 거리", rating:4.0, reviews:3500, desc:"수백 개의 초소형 바가 모인 전설의 골목", walk:11, icon:"skewer", menu:[{name:"차지(자릿세)+하이볼",price:1500},{name:"안주 모듬",price:800},{name:"위스키 싱글",price:900}]},
+        {name:"카부키초 이자카야거리", rating:3.9, reviews:1100, desc:"다양한 선술집이 밀집한 번화가", walk:9, icon:"skewer", menu:[{name:"모듬 사시미",price:1200},{name:"가라아게",price:680},{name:"생맥주",price:550}]},
+        {name:"신주쿠 다치노미 스탠딩바", rating:3.9, reviews:700, desc:"퇴근길 직장인들이 즐겨찾는 서서 마시는 바", walk:5, icon:"skewer", menu:[{name:"오늘의 안주",price:500},{name:"하이볼",price:450},{name:"타코와사비",price:480}]}
       ]
     },
     yaesu: {
       "라멘·소바 (도쿄라멘스트리트)": [
-        {name:"로쿠린샤 도쿄역점", rating:4.3, reviews:2600, desc:"진한 돼지육수 츠케멘의 원조 인기점, 도쿄라멘스트리트 대표주자", walk:3},
-        {name:"규카츠 아오키 도쿄역점", rating:4.2, reviews:1300, desc:"바삭한 규카츠를 셀프 타레에 찍어먹는 체인", walk:5},
-        {name:"무기토메 세이멘조 도쿄역점", rating:4.1, reviews:900, desc:"고소한 니보시 계열 라멘 전문", walk:3},
-        {name:"다이마루 도쿄 B1 소바 카운터", rating:4.0, reviews:600, desc:"백화점 지하의 정갈한 서서 먹는 소바집", walk:2},
-        {name:"도쿄역 야에스지하상가 라멘거리", rating:4.0, reviews:1100, desc:"지하상가에 모인 다양한 라멘 맛집들", walk:2}
+        {name:"로쿠린샤 도쿄역점", rating:4.3, reviews:2600, desc:"진한 돼지육수 츠케멘의 원조 인기점, 도쿄라멘스트리트 대표주자", walk:3, icon:"noodle", menu:[{name:"츠케멘 (중)",price:1050},{name:"츠케멘 (대)",price:1200},{name:"아지타마 토핑",price:150}]},
+        {name:"규카츠 아오키 도쿄역점", rating:4.2, reviews:1300, desc:"바삭한 규카츠를 셀프 타레에 찍어먹는 체인", walk:5, icon:"katsu", menu:[{name:"규카츠 정식",price:1680},{name:"치즈 규카츠",price:1980},{name:"규카츠 카레",price:1580}]},
+        {name:"무기토메 세이멘조 도쿄역점", rating:4.1, reviews:900, desc:"고소한 니보시 계열 라멘 전문", walk:3, icon:"noodle", menu:[{name:"니보시 쇼유라멘",price:900},{name:"토쿠모리 라멘",price:1100},{name:"교자",price:320}]},
+        {name:"다이마루 도쿄 B1 소바 카운터", rating:4.0, reviews:600, desc:"백화점 지하의 정갈한 서서 먹는 소바집", walk:2, icon:"noodle", menu:[{name:"자루소바",price:650},{name:"카케소바",price:600},{name:"텐푸라 소바",price:1100}]},
+        {name:"도쿄역 야에스지하상가 라멘거리", rating:4.0, reviews:1100, desc:"지하상가에 모인 다양한 라멘 맛집들", walk:2, icon:"noodle", menu:[{name:"쇼유 라멘",price:900},{name:"츠케멘",price:1000},{name:"챠슈멘",price:1250}]}
       ],
       "카페·베이커리 (야에스)": [
-        {name:"브루클린 로스팅 컴퍼니 도쿄역점", rating:4.2, reviews:1000, desc:"뉴욕 브루클린 스타일 스페셜티 커피", walk:4},
-        {name:"메종 카이저 도쿄역점", rating:4.1, reviews:800, desc:"프랑스식 베이커리 카페 체인", walk:4},
-        {name:"다이마루 도쿄 디저트 플로어", rating:4.1, reviews:1200, desc:"백화점 지하의 유명 디저트·화과자 편집숍", walk:2},
-        {name:"도쿄역 야에스북 스타벅스", rating:4.0, reviews:700, desc:"출장객들의 대기 장소로 인기", walk:2},
-        {name:"도쿄역 야에스지하 카페거리", rating:4.0, reviews:500, desc:"짧은 시간에 들르기 좋은 소규모 카페들", walk:2}
+        {name:"브루클린 로스팅 컴퍼니 도쿄역점", rating:4.2, reviews:1000, desc:"뉴욕 브루클린 스타일 스페셜티 커피", walk:4, icon:"coffee", menu:[{name:"콜드브루",price:650},{name:"카페라떼",price:600},{name:"베이글 샌드",price:780}]},
+        {name:"메종 카이저 도쿄역점", rating:4.1, reviews:800, desc:"프랑스식 베이커리 카페 체인", walk:4, icon:"bakery", menu:[{name:"크루아상",price:340},{name:"바게트",price:420},{name:"팽 오 쇼콜라",price:360}]},
+        {name:"다이마루 도쿄 디저트 플로어", rating:4.1, reviews:1200, desc:"백화점 지하의 유명 디저트·화과자 편집숍", walk:2, icon:"dessert", menu:[{name:"모듬 화과자 세트",price:1200},{name:"몽블랑",price:680},{name:"말차 파르페",price:980}]},
+        {name:"도쿄역 야에스북 스타벅스", rating:4.0, reviews:700, desc:"출장객들의 대기 장소로 인기", walk:2, icon:"coffee", menu:[{name:"카페라떼",price:530},{name:"프라푸치노",price:620},{name:"스콘",price:380}]},
+        {name:"도쿄역 야에스지하 카페거리", rating:4.0, reviews:500, desc:"짧은 시간에 들르기 좋은 소규모 카페들", walk:2, icon:"coffee", menu:[{name:"아메리카노",price:480},{name:"카페오레",price:520},{name:"머핀",price:380}]}
       ]
     }
   };
@@ -430,6 +467,51 @@
     return DUR_OPTS.map(function(v){ return '<option value="'+v+'"'+(v===sel?' selected':'')+'>'+v+'분</option>'; }).join("");
   }
 
+  var DISH_ICON_PATHS = {
+    noodle: '<path d="M3 11h18" stroke-linecap="round"/><path d="M4 11c0 4 3.5 7 8 7s8-3 8-7" /><path d="M8 11c-1-2 0-4 1-5" stroke-linecap="round"/><path d="M12 11c-.5-2.5.5-4.5 1.5-5.5" stroke-linecap="round"/><path d="M16 11c-1-2.5 0-4.5 1-5.5" stroke-linecap="round"/>',
+    katsu: '<rect x="4" y="7" width="16" height="8" rx="2"/><circle cx="8" cy="11" r=".7" fill="currentColor"/><circle cx="12" cy="10" r=".7" fill="currentColor"/><circle cx="16" cy="12" r=".7" fill="currentColor"/><circle cx="10" cy="13" r=".7" fill="currentColor"/>',
+    sushi: '<ellipse cx="12" cy="8.5" rx="4.5" ry="1.8"/><rect x="6" y="10" width="12" height="6" rx="2"/><path d="M6 13h12" stroke-linecap="round"/>',
+    skewer: '<line x1="3" y1="12" x2="21" y2="12" stroke-linecap="round"/><circle cx="8" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="16" cy="12" r="2"/>',
+    meat: '<path d="M6 15c-2-3-1-7 3-9 3-1.5 6 0 7 3 1 3-1 6-4 7-2 .6-4.5.3-6-1z"/><path d="M8 10l2 2M12 8l2 2M9 14l2 2" stroke-linecap="round"/>',
+    coffee: '<path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M8 5c0 1-1 1-1 2M12 5c0 1-1 1-1 2" stroke-linecap="round"/>',
+    dessert: '<path d="M12 4l3 5H9l3-5z"/><path d="M6 9h12l-1.5 9a2 2 0 0 1-2 1.7h-5a2 2 0 0 1-2-1.7L6 9z"/>',
+    bakery: '<ellipse cx="12" cy="14" rx="8" ry="5"/><path d="M8 11c1-2 2-3 4-3s3 1 4 3" stroke-linecap="round"/><path d="M9 14v0M12 14v0M15 14v0" stroke-linecap="round" stroke-width="2.4"/>'
+  };
+  function dishIconSVG(type){
+    var p = DISH_ICON_PATHS[type] || DISH_ICON_PATHS.noodle;
+    return '<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5">'+p+'</svg>';
+  }
+
+  var currentPreview = null;
+  function previewRestaurant(area, cat, name){
+    currentPreview = {area:area, cat:cat, name:name};
+    renderMenuPreview();
+    var el = document.getElementById("menuPreview");
+    if(el) el.scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+  function renderMenuPreview(){
+    var el = document.getElementById("menuPreview");
+    if(!el) return;
+    if(!currentPreview){
+      el.innerHTML = '<div class="mp-empty">🍽️<br>식당 이름을 클릭하면<br>대표 메뉴 3가지가<br>여기에 표시돼요</div>';
+      return;
+    }
+    var list = (RESTAURANTS[currentPreview.area] && RESTAURANTS[currentPreview.area][currentPreview.cat]) || [];
+    var r = list.filter(function(x){ return x.name===currentPreview.name; })[0];
+    if(!r){
+      el.innerHTML = '<div class="mp-empty">🍽️<br>식당 이름을 클릭하면<br>대표 메뉴 3가지가<br>여기에 표시돼요</div>';
+      return;
+    }
+    var dishes = (r.menu || []).map(function(item){
+      return '<div class="mp-dish"><div class="mp-dish-icon">'+dishIconSVG(item.icon || r.icon)+'</div><div><div class="mp-dish-name">'+item.name+'</div><div class="mp-dish-price">'+item.price.toLocaleString('ko-KR')+'엔</div></div></div>';
+    }).join("");
+    el.innerHTML =
+      '<div class="mp-name">'+r.name+'</div>'
+      + '<div class="mp-meta">'+AREA_LABEL[currentPreview.area]+' · ★'+r.rating.toFixed(1)+' (리뷰 '+fmtReviews(r.reviews)+'+) · 도보 '+r.walk+'분 · '+currentPreview.cat+'</div>'
+      + dishes
+      + '<div class="mp-note">대표 메뉴·가격은 참고용 예시이며 실제 메뉴판과 다를 수 있어요. 방문 전 매장에 확인해 주세요.</div>';
+  }
+
   function renderHotel(){
     var wrap = document.getElementById("hotelPills");
     wrap.innerHTML = DAYS.map(function(d){
@@ -447,19 +529,20 @@
       var cats = Object.keys(RESTAURANTS[area] || {});
       if(!activeCat[area]) activeCat[area] = cats[0];
       var curCat = activeCat[area];
-      var rlist = ((RESTAURANTS[area] || {})[curCat] || []).slice().sort(function(a,b){ return b.rating - a.rating; }).slice(0,5);
+      var topRated = ((RESTAURANTS[area] || {})[curCat] || []).slice().sort(function(a,b){ return b.rating - a.rating; }).slice(0,5);
+      var rlist = topRated.slice().sort(function(a,b){ return a.walk - b.walk; });
 
       var tabsHtml = cats.map(function(c){
         return '<button type="button" class="cat-tab" data-active="'+(c===curCat?1:0)+'" onclick="event.preventDefault();App.setActiveCategory(\''+esc(area)+'\',\''+esc(c)+'\')">'+c+'</button>';
       }).join("");
 
-      var itemsHtml = rlist.map(function(r){
+      var itemsHtml = rlist.map(function(r, ri){
         var pills = DAYS.map(function(d){
           var on = isRestaurantSelected(d.key, r.name);
           return '<button type="button" class="day-pill" data-on="'+(on?1:0)+'" onclick="event.preventDefault();App.toggleRestaurantDay(\''+d.key+'\',\''+esc(area)+'\',\''+esc(curCat)+'\',\''+esc(r.name)+'\',\''+esc(m.id)+'\')">'+d.short+'</button>';
         }).join("");
         return '<div class="r-item" data-selected="'+(isRestaurantSelected(DAYS[0].key,r.name)||isRestaurantSelected(DAYS[1].key,r.name)||isRestaurantSelected(DAYS[2].key,r.name)?1:0)+'">'
-          + '<div class="r-main"><div class="r-name">'+r.name+'</div><div class="r-meta">★'+r.rating.toFixed(1)+' · 리뷰 '+fmtReviews(r.reviews)+'+ · 도보 '+r.walk+'분 · '+r.desc+'</div></div>'
+          + '<div class="r-main" title="클릭하면 대표 메뉴 보기" onclick="App.previewRestaurant(\''+esc(area)+'\',\''+esc(curCat)+'\',\''+esc(r.name)+'\')"><div class="r-name">'+(ri===0?'<span class="r-badge-top">최단동선</span>':'')+r.name+'</div><div class="r-meta">★'+r.rating.toFixed(1)+' · 리뷰 '+fmtReviews(r.reviews)+'+ · 도보 '+r.walk+'분 · '+r.desc+'</div></div>'
           + '<div class="day-pills">'+pills+'</div>'
           + '</div>';
       }).join("");
@@ -481,7 +564,7 @@
         +   '<div class="day-pills">'+dayPills+'</div>'
         +   '<svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>'
         + '</summary>'
-        + '<div class="panel"><div class="panel-note">'+AREA_LABEL[area]+' 근처 맛집 · 메뉴별 구글 평점 상위 5개</div>'
+        + '<div class="panel"><div class="panel-note">'+AREA_LABEL[area]+' 근처 맛집 · 평점 상위 5개 중 이동 최적(가까운) 순 정렬 · 이름 클릭 시 대표메뉴 보기</div>'
         +   '<div class="cat-tabs">'+tabsHtml+'</div>'
         +   '<div class="r-list">'+itemsHtml+'</div>'
         + '</div>'
@@ -597,6 +680,7 @@
     toggleExpand: toggleExpand,
     setActiveCategory: setActiveCategory,
     toggleRestaurantDay: toggleRestaurantDay,
+    previewRestaurant: previewRestaurant,
     addHotel: addHotel,
     moveStop: moveStop,
     removeStop: removeStop,

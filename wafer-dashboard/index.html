@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>반도체·웨이퍼 뉴스 대시보드</title>
+<meta name="claude:search" content="반도체와 실리콘 웨이퍼 산업 뉴스를 모아 보여주는 대시보드. 산업·정책, 반도체 Chip Maker, 웨이퍼 경쟁사 탭으로 나누어 보고, 각 기사는 2곳 이상 국내외 출처 링크와 함께 표시된다. 웨이퍼 맵 그림이 뉴스 건수를 보여 주고, 새 데이터가 들어오면 자동으로 갱신된다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 신문 그래픽 데스크처럼 담백하고 정확하게. 오늘의 결론이 먼저.
+   IDEA: 팹의 웨이퍼 맵 — 뉴스 한 건이 다이(die) 하나에 점등된다.
+   PICTURE: 300mm 웨이퍼 위 다이 격자, 카테고리 색으로 점등된 다이, 노치.
+   COLOUR and TYPE: ice #dff1f7 바탕, ink #06222e, 강조 hot pink #ff2e7e. Space Grotesk + Noto Sans KR.
+   LAYOUT: 상단 밴드(제목·실시간 상태·핵심 3줄 + 웨이퍼 맵), 아래 탭과 기사 카드 목록. */
+:root{color-scheme:light dark;
+--bg:light-dark(#dff1f7,#06222e);--ink:light-dark(#06222e,#e3f3f8);--card:light-dark(#ffffff,#0c2f3d);
+--line:light-dark(#b9dbe6,#1d4a5a);--mute:light-dark(#3d5d6a,#9fc3cf);--pink:#ff2e7e;
+--c1:light-dark(#0a6f8f,#5cc8e8);--c2:light-dark(#6a3fc4,#b49cff);--c3:#ff2e7e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+h1{font:700 clamp(30px,4.6vw,48px)/1.08 "Space Grotesk","Noto Sans KR",sans-serif;margin:0 0 14px;text-wrap:balance}
+.live{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:14px;color:var(--mute);margin-bottom:22px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--pink);display:inline-block;margin-right:6px;vertical-align:1px}
+@media (prefers-reduced-motion:no-preference){.dot{animation:pulse 1.6s infinite}}
+@keyframes pulse{50%{opacity:.25}}
+.live b{color:var(--ink);font-weight:700;white-space:nowrap}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.key li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px}
+.key li strong{display:block;font-size:17px}
+.fig{position:relative;aspect-ratio:1;max-width:460px;width:100%;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:14px;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-block:1px solid var(--line)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px max(5vw,16px)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font:500 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs button:focus-visible,input:focus-visible,.src a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute);align-items:center}
+.tag{font-weight:700;color:#fff;background:var(--c);border-radius:4px;padding:1px 8px}
+.card h3{margin:0;font-size:19px;line-height:1.35;font-weight:700}
+.card p{margin:0}
+.imp{font-size:15px;border-left:3px solid var(--pink);padding-left:10px}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.src a{font-size:13px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:4px 10px;white-space:nowrap;min-height:30px;display:inline-flex;align-items:center;gap:5px}
+.src a:hover{border-color:var(--ink)}
+.src i{font-style:normal;font-size:11px;color:var(--mute)}
+.empty{padding:40px;text-align:center;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:760px){.top{grid-template-columns:1fr}.fig{max-width:320px}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div>
+    <h1 id="hl">반도체·웨이퍼 뉴스 대시보드</h1>
+    <div class="live" aria-live="polite">
+      <span><span class="dot"></span><b id="mode">실시간 연결 중</b></span>
+      <span>데이터 기준 <b id="upd">–</b></span>
+      <span>화면 확인 <b id="chk">–</b></span>
+    </div>
+    <ul class="key" id="key"></ul>
+  </div>
+  <div>
+    <div class="fig"><svg id="wafer" viewBox="0 0 400 400" role="img" aria-label="카테고리별 뉴스 건수를 보여주는 웨이퍼 맵"></svg></div>
+    <div class="legend" id="legend"></div>
+  </div>
+</div></header>
+<nav class="bar" aria-label="카테고리"><div class="wrap">
+  <div class="tabs" id="tabs"></div>
+  <input type="search" id="q" placeholder="회사·키워드 검색 (예: SUMCO, HBM)" aria-label="뉴스 검색">
+</div></nav>
+<main class="band"><div class="wrap">
+  <div class="list" id="list"></div>
+  <p class="note">※ 2개 이상 독립 출처에서 함께 보도된 뉴스만 수록합니다. 출처 칩의 '국내/해외' 표시로 출처 지역을 구분합니다. 요약은 기사 내용을 정리한 것이며, 수치는 원문으로 확인하세요.</p>
+</div></main>
+
+<script id="seed" type="application/json">
+{"updatedAt":"2026-12-08T08:30:00+09:00",
+"key":[
+ {"t":"美 232조 폴리실리콘·웨이퍼 관세 12월 4일 발효","d":"잉곳·도핑 웨이퍼 최소수입가 $100/kg + 15% 관세. 한·일·대만산은 합산 15% 상한."},
+ {"t":"12인치 웨이퍼 2027년 1분기 가격 인상 본격화","d":"台勝科(Formosa SUMCO) 12인치 완판, 전면 인상 예고. 8인치는 인상 폭이 더 클 전망."},
+ {"t":"메모리 가격 정점 논쟁 시작","d":"Bernstein, 낸드 6개월·D램 12개월 내 정점 전망하며 마이크론 하향. 마이크론 주가 약 9% 하락."}],
+"items":[
+ {"cat":"ind","date":"2026-12-04","t":"美 232조 폴리실리콘·파생품 관세 발효…잉곳·웨이퍼에 최소수입가 $100/kg",
+  "s":"8월 서명된 포고문 11052호가 12월 4일 발효됐다. 폴리실리콘 파생품에 15% 관세(영국 10%)가 붙고, 한국·일본·대만·EU산은 기존 관세와 합쳐 15%가 상한이다. 잉곳·도핑 웨이퍼에는 kg당 $100 최소수입가(MIP)가 적용되며, 수입 시 인증하지 않으면 MIP 전액이 관세로 부과된다.",
+  "i":"미국 고객사 향 웨이퍼 수출 단가와 통관 인증 절차를 즉시 점검해야 한다.",
+  "src":[["Wiley","https://www.wiley.law/alert-Trump-Administration-Imposes-Section-232-Tariffs-and-Minimum-Import-Prices-on-Polysilicon-and-its-Derivatives","해외"],["White & Case","https://www.whitecase.com/insight-alert/president-trump-orders-tariffs-and-price-floors-polysilicon-section-232-action","해외"],["Troutman Pepper Locke","https://www.troutman.com/insights/polysilicon-under-pressure-new-section-232-tariffs-reshape-solar-and-semiconductor-supply-chains/","해외"],["GHY","https://www.ghy.com/trade-compliance/us-section-232-polysilicon-tariff/","해외"],["더빅데이터","https://www.thebigdata.co.kr/view.php?ud=2026091616454585860ecbf9426b_23","국내"]]},
+ {"cat":"ind","date":"2026-12-07","t":"Bernstein \"메모리 가격 정점 임박\"…마이크론 투자의견 하향, 주가 약 9% 하락",
+  "s":"Bernstein은 마이크론을 시장수익률로 낮추고 목표가를 $1,300에서 $760으로 내렸다. 낸드는 약 6개월, D램은 약 12개월 안에 가격이 정점을 찍고 2028년까지 완만히 내려갈 것으로 봤다. SK하이닉스·삼성전자에 대해서는 '시장수익률 상회'를 유지했다.",
+  "i":"메모리 증설 속도가 늦어지면 2027년 하반기 이후 12인치 웨이퍼 수요가 둔화할 수 있다.",
+  "src":[["CNBC","https://www.cnbc.com/2026/12/07/micron-downgraded-by-bernstein-on-expected-dram-chip-pricing-peak-.html","해외"],["Yahoo Finance","https://finance.yahoo.com/markets/stocks/articles/micron-sinks-10-bernstein-downgrades-143940977.html","해외"],["Benzinga","https://www.benzinga.com/analyst-stock-ratings/downgrades/26/12/63913807/micron-gets-cut-as-memory-boom-peaks-bernstein","해외"],["Invezz","https://invezz.com/ng/news/2026/12/07/why-are-memory-stocks-sndk-micron-sk-hynix-falling-today/","해외"]]},
+ {"cat":"ind","date":"2026-12-05","t":"中, 3D 낸드 웨이퍼 본딩 기술 수출통제 추진…삼성·SK의 YMTC 특허 계약 변수",
+  "s":"중국 상무부·과학기술부의 수출통제 목록 개정 초안이 일정 밀도·속도를 넘는 3D 낸드 설계와 웨이퍼 본딩 기술을 허가 대상으로 묶었다. 삼성 400단급 V10, SK하이닉스 375단 V10이 모두 웨이퍼 본딩을 써서 대상이 될 수 있다. 중국 정부는 아직 공식 확정하지 않았다.",
+  "i":"본딩용 웨이퍼 수요가 늘어나는 흐름에 정책 리스크가 더해졌다.",
+  "src":[["Tom's Hardware","https://www.tomshardware.com/tech-industry/semiconductors/chinas-draft-export-rule-threatens-samsung-and-sk-hynixs-reported-patent-licensing-deals-with-countrys-premier-flash-fab-exporting-3d-nand-wafer-bonding-tech-would-need-beijings-approval","해외"],["TechPowerUp","https://www.techpowerup.com/355543/china-could-block-samsung-and-sk-hynix-from-licensing-ymtcs-3d-stacking-tech","해외"],["Kantan News","https://kantan.news/news/chinas-export-regulations-jeopardize-chip-deals-for-samsung-and-sk-hynix","해외"]]},
+ {"cat":"chip","date":"2026-12-04","t":"TSMC, 애리조나 5번째 팹 착공…미국 투자 1,000억 달러 추가",
+  "s":"트럼프 대통령이 참석한 가운데 TSMC가 애리조나 캠퍼스 5단계 팹을 착공하고 미국 투자를 1,000억 달러 늘린다고 밝혔다. 트럼프는 누적 3,650억 달러라고 말했지만, TSMC는 2,650억 달러라고 정정했다. AMD 리사 수, 브로드컴 혹 탄, 퀄컴 크리스티아노 아몬도 참석했다.",
+  "i":"미국 내 12인치 웨이퍼 현지 공급과 관세 회피 수요가 함께 커진다.",
+  "src":[["CNBC","https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html","해외"],["BNN Bloomberg","https://www.bnnbloomberg.ca/business/company-news/2026/12/04/trump-to-break-ground-on-tsmc-arizona-expansion-at-heart-of-us-chipmaking-push/","해외"],["Al Jazeera","https://www.aljazeera.com/economy/2026/12/4/trump-joins-tsmc-groundbreaking-for-arizona-chip-campus","해외"]]},
+ {"cat":"chip","date":"2026-12-04","t":"SK하이닉스 자회사 솔리다임, 450억 달러 규모 美 뉴욕 낸드 공장 계획 철회",
+  "s":"로이터는 솔리다임이 뉴욕주 마시에 낸드 공장 2곳을 지으려던 계획을 철회했다고 보도했고, 뉴욕주지사 측도 이를 확인했다. 낸드 시장 성장 둔화와 중국 다롄 공장 장비 반입 협상 난항이 배경으로 꼽힌다. SK하이닉스는 미국 투자를 계속 검토 중이라고 밝혔다.",
+  "i":"미국 내 낸드향 웨이퍼 신규 수요 기대는 낮춰 잡아야 한다.",
+  "src":[["한국경제","https://www.hankyung.com/article/2026120408861","국내"],["한국경제 (후속)","https://hankyung.com/article/2026120624291","국내"],["재경일보","https://news.jkn.co.kr/post/1146844","국내"],["펜앤마이크","https://www.pennmike.com/news/articleView.html?idxno=133579","국내"]]},
+ {"cat":"chip","date":"2026-12-07","t":"SK하이닉스, 일본 조직 격상·대만 R&D 강화…맞춤형 HBM 협력 확대",
+  "s":"SK하이닉스가 미주총괄 신설에 이어 일본 조직을 부문장급으로 격상하고, 일본 소재·부품·장비 업체 및 대만 TSMC와 기술 협력을 넓힌다. HBM4E 베이스다이에는 TSMC 3나노 공정을 쓸 계획인 것으로 전해졌다.",
+  "i":"HBM 물량이 늘어나면 고품질 에피·폴리시드 웨이퍼 수요가 따라 늘어난다.",
+  "src":[["디지털타임스","https://www.dt.co.kr/article/12099070","국내"],["서울신문","https://www.seoul.co.kr/news/economy/industry/2026/12/07/20261207030002","국내"]]},
+ {"cat":"chip","date":"2026-12-07","t":"삼성전자·SK하이닉스 이틀째 약세…美 AI 수익성 우려",
+  "s":"7일 삼성전자는 1.75% 내린 18만5500원, SK하이닉스는 1.52% 내린 123만4000원에 마감했다. 외국인은 SK하이닉스를 3,415억원, 삼성전자를 1,469억원 순매도했다. 오픈AI 매출 부진 보도와 엔비디아 분기보고서 제출 지연이 부담이 됐다.",
+  "i":"고객사 주가 약세가 단기 투자 집행 심리에 미칠 영향을 지켜볼 필요가 있다.",
+  "src":[["파이낸셜뉴스","https://www.fnnews.com/news/202612071039343999","국내"],["블루밍비트","https://bloomingbit.io/feed/news/126049","국내"],["스페셜타임스","https://www.specialtimes.co.kr/news/articleView.html?idxno=495161","국내"],["뉴스1","https://www.news1.kr/finance/market-exr/6377909","국내"]]},
+ {"cat":"comp","date":"2026-12-02","t":"SK실트론, OCI와 8,065억원 규모 반도체용 폴리실리콘 장기계약",
+  "s":"OCI는 2029년부터 2034년까지 6년간 총 8,065억원(약 6억900만 달러) 규모의 반도체용 폴리실리콘을 SK실트론에 공급한다. SK실트론은 두산 인수(2조3,000억원, 지분 70.6%)를 앞두고 원재료를 장기 확보했다.",
+  "i":"경쟁사가 원재료를 장기로 묶어 두면서 폴리실리콘 조달 경쟁이 심해질 수 있다.",
+  "src":[["SBS Biz","https://biz.sbs.co.kr/article/20000350359","국내"],["DigiTimes","https://digitimes.com/news/a20261203VL208/sk-siltron-polysilicon-silicon-wafer-shipments-2027.html","해외"],["파이낸셜뉴스 (두산 인수)","https://www.fnnews.com/news/202607311740388846","국내"]]},
+ {"cat":"comp","date":"2026-12-02","t":"台勝科(Formosa SUMCO), 12인치 완판…2027년 1분기 전면 가격 인상",
+  "s":"11월 26일 실적설명회에서 台勝科는 8·12인치 라인이 모두 가득 찼고, 12인치는 2027년 1분기부터 전면 인상한다고 밝혔다. 8인치는 AI 전원 칩 수요로 배분제를 시작했고 인상 폭이 12인치보다 클 것으로 봤다. 업계는 12인치 에피 웨이퍼가 15~25% 오를 것으로 추정한다(회사 발표 수치는 아님).",
+  "i":"2027년 장기공급계약 가격을 협상할 때 기준점이 되는 신호다.",
+  "src":[["工商時報","https://www.ctee.com.tw/news/20261127700232-439901","해외"],["時報資訊","https://www.chinatimes.com/realtimenews/20261127001062-260410","해외"],["時報資訊 (12/2)","https://www.chinatimes.com/realtimenews/20261202002155-260410","해외"],["The Inference","https://theinference.org/article/formosa-sumco-sold-out-both-wafer-sizes-12-inch-prices-rise-from-q1-2027-and-its-stock-fell-8-07-to-nt-205","해외"]]},
+ {"cat":"comp","date":"2026-12-06","t":"中 웨이퍼 증설 가속…ESWIN 월 120만장 목표, MATCH Act가 변수",
+  "s":"MATCH Act가 시행되지 않으면 중국이 2029년까지 12인치 웨이퍼를 월 150만장 생산할 수 있다는 분석이 나왔다. 중국 업체들은 2026년에만 월 최대 70만장을 증설하고 있으며, 시안 ESWIN은 12인치 월 120만장을 목표로 한다. 법안은 아직 의회 계류 중이다.",
+  "i":"중국산 저가 12인치 웨이퍼의 공급 압력을 예의주시해야 한다. 수치는 2차 보도이므로 원문 확인이 필요하다.",
+  "src":[["TokenPost","https://www.tokenpost.com/news/regulation/70057","해외"],["Crypto Briefing","https://cryptobriefing.com/china-wafer-production-match-act/","해외"],["TrendForce","https://datatrack.trendforce.com/blog/content/61356/u-s-seeks-to-extend-chip-equipment-controls-to-maintenance-as-u-s-japanese-and-dutch-equipment-suppliers-reassess-china-exposure","해외"]]}
+]}
+</script>
+<script>
+{
+const CATS={all:["전체","var(--ink)"],ind:["산업·정책","var(--c1)"],chip:["반도체 Chip Maker","var(--c2)"],comp:["경쟁사","var(--c3)"]};
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl=u=>/^https:\/\//.test(String(u||""))?String(u):"#";
+let data=JSON.parse($("seed").textContent), tab="all";
+try{const t=localStorage.getItem("wafer-tab");if(t&&CATS[t])tab=t}catch(e){}
+const fmt=iso=>{const d=new Date(iso);if(isNaN(d))return "–";return d.toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" KST"};
+
+function valid(d){return d&&Array.isArray(d.items)&&d.items.every(x=>x&&CATS[x.cat]&&x.t&&Array.isArray(x.src)&&x.src.length>=2)}
+
+function renderTabs(){
+  $("tabs").innerHTML=Object.entries(CATS).map(([k,[n]])=>{
+    const c=k==="all"?data.items.length:data.items.filter(x=>x.cat===k).length;
+    return `<button data-k="${k}" aria-pressed="${k===tab}">${n} ${c}</button>`}).join("");
+}
+function renderKey(){
+  $("key").innerHTML=(data.key||[]).slice(0,3).map(k=>`<li><strong>${esc(k.t)}</strong>${esc(k.d)}</li>`).join("");
+  $("upd").textContent=fmt(data.updatedAt);
+}
+function renderList(){
+  const q=$("q").value.trim().toLowerCase();
+  const rows=data.items.filter(x=>(tab==="all"||x.cat===tab)&&(!q||[x.t,x.s,x.i,...x.src.map(s=>s[0])].join(" ").toLowerCase().includes(q)))
+    .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  $("list").innerHTML=rows.length?rows.map(x=>{const [n,c]=CATS[x.cat];return `<article class="card">
+    <div class="meta"><span class="tag" style="--c:${c}">${esc(n)}</span><span>${esc(x.date)}</span><span>출처 ${x.src.length}곳</span></div>
+    <h3><strong>${esc(x.t)}</strong></h3><p>${esc(x.s)}</p>
+    ${x.i?`<p class="imp"><b>웨이퍼 업계 시사점</b> · ${esc(x.i)}</p>`:""}
+    <div class="src">${x.src.map(s=>`<a href="${esc(safeUrl(s[1]))}" target="_blank" rel="noopener">${esc(s[0])}<i>${esc(s[2]||"")}</i></a>`).join("")}</div>
+  </article>`}).join(""):`<div class="empty">조건에 맞는 뉴스가 없습니다.</div>`;
+}
+function renderWafer(){
+  const s=$("wafer"),R=180,cx=200,cy=200,step=20,dies=[];
+  for(let y=cy-R;y<cy+R;y+=step)for(let x=cx-R;x<cx+R;x+=step){
+    const far=Math.max(Math.hypot(x-cx,y-cy),Math.hypot(x+step-cx,y-cy),Math.hypot(x-cx,y+step-cy),Math.hypot(x+step-cx,y+step-cy));
+    if(far<R-4)dies.push([x,y]);}
+  const order=["ind","chip","comp"],lit=[];
+  const mid=dies.map((d,i)=>[i,Math.hypot(d[0]+10-cx,d[1]+10-cy)]).sort((a,b)=>a[1]-b[1]).map(a=>a[0]);
+  let p=0;order.forEach(k=>data.items.filter(x=>x.cat===k).forEach(()=>{lit[mid[p*3%mid.length]]=k;p++}));
+  s.innerHTML=`<defs><radialGradient id="g" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#f4fbfd"/><stop offset=".6" stop-color="#b8d4de"/><stop offset="1" stop-color="#7f9eab"/></radialGradient></defs>
+  <circle cx="${cx}" cy="${cy+6}" r="${R+8}" fill="#06222e" opacity=".18"/>
+  <circle cx="${cx}" cy="${cy}" r="${R+8}" fill="url(#g)" stroke="#06222e" stroke-width="2"/>
+  <path d="M${cx-9} ${cy+R+8} a9 9 0 0 1 18 0z" fill="var(--bg)"/>`+
+  dies.map((d,i)=>{const k=lit[i];return `<rect x="${d[0]+1.5}" y="${d[1]+1.5}" width="${step-3}" height="${step-3}" rx="2" fill="${k?CATS[k][1]:"#06222e"}" opacity="${k?1:.13}"/>`}).join("");
+  $("legend").innerHTML=order.map(k=>`<span style="--c:${CATS[k][1]}">${CATS[k][0]} ${data.items.filter(x=>x.cat===k).length}건</span>`).join("");
+}
+function renderAll(){renderTabs();renderKey();renderList();renderWafer()}
+
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tab=b.dataset.k;try{localStorage.setItem("wafer-tab",tab)}catch(e){}renderTabs();renderList()});
+$("q").addEventListener("input",renderList);
+const tick=()=>{$("chk").textContent=new Date().toLocaleTimeString("ko-KR",{timeZone:"Asia/Seoul",hour:"2-digit",minute:"2-digit"})};
+tick();setInterval(tick,60000);
+renderAll();
+
+(async()=>{
+  const db=await claude.use("db");
+  if(!db){$("mode").textContent="저장된 브리핑 표시 중";return}
+  const timer=setTimeout(()=>{$("mode").textContent="저장된 브리핑 표시 중"},10000);
+  db.doc("briefing/latest").onSnapshot(snap=>{
+    clearTimeout(timer);
+    const d=snap&&(typeof snap.data==="function"?snap.data():snap);
+    if(valid(d)){data=d;renderAll()}
+    $("mode").textContent="실시간 연결됨";tick();
+  },()=>{clearTimeout(timer);$("mode").textContent="저장된 브리핑 표시 중"});
+})();
+}
+</script>
+</body>
+</html>

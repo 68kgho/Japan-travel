@@ -74,6 +74,7 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
       <span><span class="dot"></span><b id="mode">실시간 연결 중</b></span>
       <span>데이터 기준 <b id="upd">–</b></span>
       <span>업데이트 주기 <b>매시간</b></span>
+      <span><a href="https://www.nikkei.com/sections/22080201" target="_blank" rel="noopener">日経 반도체 섹션 ↗</a></span>
       <span>화면 확인 <b id="chk">–</b></span>
     </div>
     <ul class="key" id="key"></ul>
@@ -85,11 +86,11 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
 </div></header>
 <nav class="bar" aria-label="카테고리"><div class="wrap">
   <div class="tabs" id="tabs"></div>
-  <input type="search" id="q" placeholder="회사·키워드 검색 (예: SUMCO, HBM, 닛케이)" aria-label="뉴스 검색">
+  <input type="search" id="q" placeholder="회사·키워드 검색 (예: SUMCO, HBM, 日経)" aria-label="뉴스 검색">
 </div></nav>
 <main class="band"><div class="wrap">
   <div class="list" id="list"></div>
-  <p class="note" id="nt">※ 2개 이상 독립 출처에서 함께 보도된 뉴스만 수록합니다. 출처 칩의 '국내/해외' 표시로 출처 지역을 구분합니다. 요약은 기사 내용을 정리한 것이며, 수치는 원문으로 확인하세요.</p>
+  <p class="note" id="nt">※ 2개 이상 독립 출처에서 함께 보도된 뉴스만 수록합니다. 출처 칩의 '국내/해외' 표시로 출처 지역을 구분합니다. '日本経済新聞' 탭은 니혼게이자이(nikkei.com) 기사가 출처에 포함된 뉴스만 모아 보여 줍니다. 日経 기사는 유료 회원 전용일 수 있습니다. 요약은 기사 내용을 정리한 것이며, 수치는 원문으로 확인하세요.</p>
 </div></main>
 <section class="band info" id="info" aria-labelledby="infoh"><div class="wrap">
   <h2 id="infoh">핵심 정보</h2>
@@ -99,7 +100,7 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
 </div></section>
 
 <script id="seed" type="application/json">{
-"updatedAt": "2026-12-08T09:30:00+09:00",
+"updatedAt": "2026-12-08T14:32:13+09:00",
 "key": [
 {
 "t": "美 232조 폴리실리콘·웨이퍼 관세 12월 4일 발효",
@@ -110,42 +111,32 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
 "d": "台勝科(Formosa SUMCO) 12인치 완판, 전면 인상 예고. 8인치는 인상 폭이 더 클 전망."
 },
 {
-"t": "메모리 가격 정점 논쟁 시작",
-"d": "Bernstein, 낸드 6개월·D램 12개월 내 정점 전망하며 마이크론 하향. 마이크론 주가 약 9% 하락."
+"t": "[日経] DRAM 10개월 연속 최고가, 2027년 더 빠듯",
+"d": "25년 말 대비 2배 이상. 마이크론 일본 대표 \"수요처는 원하는 물량의 50%만 조달\". 반면 Bernstein은 가격 정점이 가깝다고 경고."
 }
 ],
 "items": [
 {
-"cat": "ind",
-"date": "2026-12-04",
-"t": "美 232조 폴리실리콘·파생품 관세 발효…잉곳·웨이퍼에 최소수입가 $100/kg",
-"s": "8월 서명된 포고문 11052호가 12월 4일 발효됐다. 폴리실리콘 파생품에 15% 관세(영국 10%)가 붙고, 한국·일본·대만·EU산은 기존 관세와 합쳐 15%가 상한이다. 잉곳·도핑 웨이퍼에는 kg당 $100 최소수입가(MIP)가 적용되며, 수입 시 인증하지 않으면 MIP 전액이 관세로 부과된다.",
-"i": "미국 고객사 향 웨이퍼 수출 단가와 통관 인증 절차를 즉시 점검해야 한다.",
+"cat": "chip",
+"date": "2026-12-07",
+"t": "[日経] 키옥시아, 최대 2.2조엔 자사주 매입·미국 상장 신청…주가 급반등",
+"s": "키옥시아는 12월 4일 발행주식의 25%(4억주, 최대 2조2,000억엔)를 12월 21일~2027년 3월 31일에 사들이겠다고 발표하고, 미국 예탁증권(ADS) 상장도 신청했다. 상장에 따른 지분 희석을 상쇄하려는 목적이다. 주가는 6월 고점 대비 74% 떨어져 있었는데, 7일 도쿄 증시에서 급반등해 닛케이평균 상승을 이끌었다.",
+"i": "낸드 고객사의 자금 여력과 투자 방향을 보여 주는 신호로, 2027년 낸드용 웨이퍼 수요 판단에 참고된다.",
 "src": [
 [
-"Wiley",
-"https://www.wiley.law/alert-Trump-Administration-Imposes-Section-232-Tariffs-and-Minimum-Import-Prices-on-Polysilicon-and-its-Derivatives",
+"日本経済新聞",
+"https://www.nikkei.com/article/DGXZQOFL070G70X01C26A2000000/",
 "해외"
 ],
 [
-"White & Case",
-"https://www.whitecase.com/insight-alert/president-trump-orders-tariffs-and-price-floors-polysilicon-section-232-action",
+"Bloomberg",
+"https://www.bloomberg.com/news/articles/2026-12-07/kioxia-shares-poised-to-advance-after-14-billion-buyback-plans",
 "해외"
 ],
 [
-"Troutman Pepper Locke",
-"https://www.troutman.com/insights/polysilicon-under-pressure-new-section-232-tariffs-reshape-solar-and-semiconductor-supply-chains/",
+"Investing.com",
+"https://www.investing.com/news/stock-market-news/kioxia-to-buy-back-up-to-137-bln-shares-files-for-us-listing-5066320",
 "해외"
-],
-[
-"GHY",
-"https://www.ghy.com/trade-compliance/us-section-232-polysilicon-tariff/",
-"해외"
-],
-[
-"더빅데이터",
-"https://www.thebigdata.co.kr/view.php?ud=2026091616454585860ecbf9426b_23",
-"국내"
 ]
 ]
 },
@@ -175,112 +166,6 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
 "Invezz",
 "https://invezz.com/ng/news/2026/12/07/why-are-memory-stocks-sndk-micron-sk-hynix-falling-today/",
 "해외"
-]
-]
-},
-{
-"cat": "ind",
-"date": "2026-12-05",
-"t": "中, 3D 낸드 웨이퍼 본딩 기술 수출통제 추진…삼성·SK의 YMTC 특허 계약 변수",
-"s": "중국 상무부·과학기술부의 수출통제 목록 개정 초안이 일정 밀도·속도를 넘는 3D 낸드 설계와 웨이퍼 본딩 기술을 허가 대상으로 묶었다. 삼성 400단급 V10, SK하이닉스 375단 V10이 모두 웨이퍼 본딩을 써서 대상이 될 수 있다. 중국 정부는 아직 공식 확정하지 않았다.",
-"i": "본딩용 웨이퍼 수요가 늘어나는 흐름에 정책 리스크가 더해졌다.",
-"src": [
-[
-"Tom's Hardware",
-"https://www.tomshardware.com/tech-industry/semiconductors/chinas-draft-export-rule-threatens-samsung-and-sk-hynixs-reported-patent-licensing-deals-with-countrys-premier-flash-fab-exporting-3d-nand-wafer-bonding-tech-would-need-beijings-approval",
-"해외"
-],
-[
-"TechPowerUp",
-"https://www.techpowerup.com/355543/china-could-block-samsung-and-sk-hynix-from-licensing-ymtcs-3d-stacking-tech",
-"해외"
-],
-[
-"Kantan News",
-"https://kantan.news/news/chinas-export-regulations-jeopardize-chip-deals-for-samsung-and-sk-hynix",
-"해외"
-]
-]
-},
-{
-"cat": "chip",
-"date": "2026-12-04",
-"t": "TSMC, 애리조나 5번째 팹 착공…미국 투자 1,000억 달러 추가",
-"s": "트럼프 대통령이 참석한 가운데 TSMC가 애리조나 캠퍼스 5단계 팹을 착공하고 미국 투자를 1,000억 달러 늘린다고 밝혔다. 트럼프는 누적 3,650억 달러라고 말했지만, TSMC는 2,650억 달러라고 정정했다. AMD 리사 수, 브로드컴 혹 탄, 퀄컴 크리스티아노 아몬도 참석했다.",
-"i": "미국 내 12인치 웨이퍼 현지 공급과 관세 회피 수요가 함께 커진다.",
-"src": [
-[
-"CNBC",
-"https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
-"해외"
-],
-[
-"BNN Bloomberg",
-"https://www.bnnbloomberg.ca/business/company-news/2026/12/04/trump-to-break-ground-on-tsmc-arizona-expansion-at-heart-of-us-chipmaking-push/",
-"해외"
-],
-[
-"Al Jazeera",
-"https://www.aljazeera.com/economy/2026/12/4/trump-joins-tsmc-groundbreaking-for-arizona-chip-campus",
-"해외"
-]
-]
-},
-{
-"cat": "chip",
-"date": "2026-12-04",
-"t": "르네사스, 샤프 가메야마 제2공장 약 700억엔에 인수 추진…300mm 전공정 팹 전환",
-"s": "니혼게이자이(닛케이)가 처음 보도한 내용으로, 르네사스가 10월 말 가동을 멈춘 샤프 가메야마 제2공장(미에현)을 사들여 AI용 칩을 만드는 300mm 전공정 팹으로 바꿀 계획이다. 르네사스는 '최종 결정은 아니다'라고 밝혔다. 장비 투자로 500억~1,000억엔이 더 들 것으로 추정된다.",
-"i": "팹라이트 전략이던 르네사스가 자체 생산을 늘리면 일본 내 300mm 웨이퍼 신규 수요가 생긴다.",
-"src": [
-[
-"닛케이 보도 인용 · nippon.com/지지통신",
-"https://www.nippon.com/en/articles/-/58408",
-"해외"
-],
-[
-"Jiji Press",
-"https://jen.jiji.com/business/industry/2026120404131/",
-"해외"
-],
-[
-"SemiMedia",
-"https://www.semimedia.cc/renesas-eyes-sharp-plant-for-ai-server-semiconductor-production/",
-"해외"
-],
-[
-"파이낸셜뉴스 (영문)",
-"https://en.fnnews.com/news/202612040652390629",
-"국내"
-]
-]
-},
-{
-"cat": "chip",
-"date": "2026-12-04",
-"t": "SK하이닉스 자회사 솔리다임, 450억 달러 규모 美 뉴욕 낸드 공장 계획 철회",
-"s": "로이터는 솔리다임이 뉴욕주 마시에 낸드 공장 2곳을 지으려던 계획을 철회했다고 보도했고, 뉴욕주지사 측도 이를 확인했다. 낸드 시장 성장 둔화와 중국 다롄 공장 장비 반입 협상 난항이 배경으로 꼽힌다. SK하이닉스는 미국 투자를 계속 검토 중이라고 밝혔다.",
-"i": "미국 내 낸드향 웨이퍼 신규 수요 기대는 낮춰 잡아야 한다.",
-"src": [
-[
-"한국경제",
-"https://www.hankyung.com/article/2026120408861",
-"국내"
-],
-[
-"한국경제 (후속)",
-"https://hankyung.com/article/2026120624291",
-"국내"
-],
-[
-"재경일보",
-"https://news.jkn.co.kr/post/1146844",
-"국내"
-],
-[
-"펜앤마이크",
-"https://www.pennmike.com/news/articleView.html?idxno=133579",
-"국내"
 ]
 ]
 },
@@ -329,6 +214,252 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
 "뉴스1",
 "https://www.news1.kr/finance/market-exr/6377909",
 "국내"
+]
+]
+},
+{
+"cat": "comp",
+"date": "2026-12-06",
+"t": "中 웨이퍼 증설 가속…ESWIN 월 120만장 목표, MATCH Act가 변수",
+"s": "MATCH Act가 시행되지 않으면 중국이 2029년까지 12인치 웨이퍼를 월 150만장 생산할 수 있다는 분석이 나왔다. 중국 업체들은 2026년에만 월 최대 70만장을 증설하고 있으며, 시안 ESWIN은 12인치 월 120만장을 목표로 한다. 법안은 아직 의회 계류 중이다.",
+"i": "중국산 저가 12인치 웨이퍼의 공급 압력을 예의주시해야 한다. 수치는 2차 보도이므로 원문 확인이 필요하다.",
+"src": [
+[
+"TokenPost",
+"https://www.tokenpost.com/news/regulation/70057",
+"해외"
+],
+[
+"Crypto Briefing",
+"https://cryptobriefing.com/china-wafer-production-match-act/",
+"해외"
+],
+[
+"TrendForce",
+"https://datatrack.trendforce.com/blog/content/61356/u-s-seeks-to-extend-chip-equipment-controls-to-maintenance-as-u-s-japanese-and-dutch-equipment-suppliers-reassess-china-exposure",
+"해외"
+]
+]
+},
+{
+"cat": "ind",
+"date": "2026-12-05",
+"t": "中, 3D 낸드 웨이퍼 본딩 기술 수출통제 추진…삼성·SK의 YMTC 특허 계약 변수",
+"s": "중국 상무부·과학기술부의 수출통제 목록 개정 초안이 일정 밀도·속도를 넘는 3D 낸드 설계와 웨이퍼 본딩 기술을 허가 대상으로 묶었다. 삼성 400단급 V10, SK하이닉스 375단 V10이 모두 웨이퍼 본딩을 써서 대상이 될 수 있다. 중국 정부는 아직 공식 확정하지 않았다.",
+"i": "본딩용 웨이퍼 수요가 늘어나는 흐름에 정책 리스크가 더해졌다.",
+"src": [
+[
+"Tom's Hardware",
+"https://www.tomshardware.com/tech-industry/semiconductors/chinas-draft-export-rule-threatens-samsung-and-sk-hynixs-reported-patent-licensing-deals-with-countrys-premier-flash-fab-exporting-3d-nand-wafer-bonding-tech-would-need-beijings-approval",
+"해외"
+],
+[
+"TechPowerUp",
+"https://www.techpowerup.com/355543/china-could-block-samsung-and-sk-hynix-from-licensing-ymtcs-3d-stacking-tech",
+"해외"
+],
+[
+"Kantan News",
+"https://kantan.news/news/chinas-export-regulations-jeopardize-chip-deals-for-samsung-and-sk-hynix",
+"해외"
+]
+]
+},
+{
+"cat": "ind",
+"date": "2026-12-04",
+"t": "美 232조 폴리실리콘·파생품 관세 발효…잉곳·웨이퍼에 최소수입가 $100/kg",
+"s": "8월 서명된 포고문 11052호가 12월 4일 발효됐다. 폴리실리콘 파생품에 15% 관세(영국 10%)가 붙고, 한국·일본·대만·EU산은 기존 관세와 합쳐 15%가 상한이다. 잉곳·도핑 웨이퍼에는 kg당 $100 최소수입가(MIP)가 적용되며, 수입 시 인증하지 않으면 MIP 전액이 관세로 부과된다.",
+"i": "미국 고객사 향 웨이퍼 수출 단가와 통관 인증 절차를 즉시 점검해야 한다.",
+"src": [
+[
+"Wiley",
+"https://www.wiley.law/alert-Trump-Administration-Imposes-Section-232-Tariffs-and-Minimum-Import-Prices-on-Polysilicon-and-its-Derivatives",
+"해외"
+],
+[
+"White & Case",
+"https://www.whitecase.com/insight-alert/president-trump-orders-tariffs-and-price-floors-polysilicon-section-232-action",
+"해외"
+],
+[
+"Troutman Pepper Locke",
+"https://www.troutman.com/insights/polysilicon-under-pressure-new-section-232-tariffs-reshape-solar-and-semiconductor-supply-chains/",
+"해외"
+],
+[
+"GHY",
+"https://www.ghy.com/trade-compliance/us-section-232-polysilicon-tariff/",
+"해외"
+],
+[
+"더빅데이터",
+"https://www.thebigdata.co.kr/view.php?ud=2026091616454585860ecbf9426b_23",
+"국내"
+]
+]
+},
+{
+"cat": "chip",
+"date": "2026-12-04",
+"t": "TSMC, 애리조나 5번째 팹 착공…미국 투자 1,000억 달러 추가",
+"s": "트럼프 대통령이 참석한 가운데 TSMC가 애리조나 캠퍼스 5단계 팹을 착공하고 미국 투자를 1,000억 달러 늘린다고 밝혔다. 트럼프는 누적 3,650억 달러라고 말했지만, TSMC는 2,650억 달러라고 정정했다. AMD 리사 수, 브로드컴 혹 탄, 퀄컴 크리스티아노 아몬도 참석했다.",
+"i": "미국 내 12인치 웨이퍼 현지 공급과 관세 회피 수요가 함께 커진다.",
+"src": [
+[
+"CNBC",
+"https://www.cnbc.com/2026/12/04/tsmc-arizona-groundbreaking-trump-su.html",
+"해외"
+],
+[
+"BNN Bloomberg",
+"https://www.bnnbloomberg.ca/business/company-news/2026/12/04/trump-to-break-ground-on-tsmc-arizona-expansion-at-heart-of-us-chipmaking-push/",
+"해외"
+],
+[
+"Al Jazeera",
+"https://www.aljazeera.com/economy/2026/12/4/trump-joins-tsmc-groundbreaking-for-arizona-chip-campus",
+"해외"
+]
+]
+},
+{
+"cat": "chip",
+"date": "2026-12-04",
+"t": "[日経] 르네사스, 샤프 가메야마 제2공장 700억~800억엔에 인수 추진…300mm 전공정 팹 전환",
+"s": "니혼게이자이가 처음 보도한 내용으로, 르네사스가 10월 말 가동을 멈춘 샤프 가메야마 제2공장(미에현)을 사들여 AI용 칩을 만드는 300mm 전공정 팹으로 바꿀 계획이다. 르네사스는 '최종 결정은 아니다'라고 밝혔다. 장비 투자로 500억~1,000억엔이 더 들 것으로 추정된다.",
+"i": "팹라이트 전략이던 르네사스가 자체 생산을 늘리면 일본 내 300mm 웨이퍼 신규 수요가 생긴다.",
+"src": [
+[
+"日本経済新聞",
+"https://www.nikkei.com/article/DGXZQOUC0354L0T01C26A2000000/",
+"해외"
+],
+[
+"時事通信",
+"https://www.jiji.com/jc/article?k=2026120403898&g=eco",
+"해외"
+],
+[
+"NHK",
+"https://news.web.nhk/newsweb/na/nd-20261204de86250",
+"해외"
+],
+[
+"東京新聞 (共同通信)",
+"https://www.tokyo-np.co.jp/article/532625?rct=economics",
+"해외"
+],
+[
+"SemiMedia",
+"https://www.semimedia.cc/renesas-eyes-sharp-plant-for-ai-server-semiconductor-production/",
+"해외"
+]
+]
+},
+{
+"cat": "chip",
+"date": "2026-12-04",
+"t": "SK하이닉스 자회사 솔리다임, 450억 달러 규모 美 뉴욕 낸드 공장 계획 철회",
+"s": "로이터는 솔리다임이 뉴욕주 마시에 낸드 공장 2곳을 지으려던 계획을 철회했다고 보도했고, 뉴욕주지사 측도 이를 확인했다. 낸드 시장 성장 둔화와 중국 다롄 공장 장비 반입 협상 난항이 배경으로 꼽힌다. SK하이닉스는 미국 투자를 계속 검토 중이라고 밝혔다.",
+"i": "미국 내 낸드향 웨이퍼 신규 수요 기대는 낮춰 잡아야 한다.",
+"src": [
+[
+"한국경제",
+"https://www.hankyung.com/article/2026120408861",
+"국내"
+],
+[
+"한국경제 (후속)",
+"https://hankyung.com/article/2026120624291",
+"국내"
+],
+[
+"재경일보",
+"https://news.jkn.co.kr/post/1146844",
+"국내"
+],
+[
+"펜앤마이크",
+"https://www.pennmike.com/news/articleView.html?idxno=133579",
+"국내"
+]
+]
+},
+{
+"cat": "chip",
+"date": "2026-12-03",
+"t": "[日経] 라피더스, 2나노 양산 2단계로…고성능 AI 칩 양산은 2028년도 이후로 연기",
+"s": "니혼게이자이는 라피더스가 2027년도 하반기에 2나노 반도체 생산을 시작하되, 초고성능 AI 칩 양산은 2028년도 이후로 미룬다고 보도했다. 선행 고객용 2027년도 계획은 유지한다. 블룸버그는 앞서 2나노 SRAM 셀 동작 시연이 아직 이뤄지지 않았다고 전했다. 라피더스는 공식 목표를 바꾸지 않았다.",
+"i": "일본 내 최첨단 로직용 300mm 웨이퍼 수요가 생기는 시점이 늦춰질 수 있다.",
+"src": [
+[
+"日本経済新聞",
+"https://www.nikkei.com/article/DGXZQOUC243100U6A121C2000000/",
+"해외"
+],
+[
+"Chip Dispatch",
+"https://chipdispatch.com/articles/rapidus-delays-high-performance-2nm-ai-chips-to-fiscal-or-later",
+"해외"
+],
+[
+"MLQ.ai",
+"https://mlq.ai/news/japans-rapidus-delays-its-top-2nm-ai-chips-to-fiscal-2028-or-later/",
+"해외"
+],
+[
+"New Electronics",
+"https://www.newelectronics.co.uk/content/news/rapidus-faces-reported-delays-in-2nm-chip-development-programme",
+"해외"
+]
+]
+},
+{
+"cat": "chip",
+"date": "2026-12-03",
+"t": "인피니언 CEO \"AI 데이터센터용 전력반도체 공급난 2027년까지 지속\"",
+"s": "요헨 하네벡 인피니언 CEO는 도쿄 행사에서 AI 데이터센터용 전력반도체 공급이 2027년 내내 빠듯할 것이라고 말했다. 관련 매출은 2026년 9월 결산 회계연도에 두 배로 늘었다. 2027 회계연도 데이터센터 전력 매출은 약 40억 유로를 제시했는데, 수주와 협상 물량은 100억 유로를 넘는다.",
+"i": "AI 전원 칩 수요가 8인치 웨이퍼 배분제(台勝科)와 같은 흐름을 만든다. 8인치 가격 협상력이 높아지는 근거다.",
+"src": [
+[
+"DigiTimes",
+"https://www.digitimes.com/news/a20261203PD242/data-center-infineon-2027-revenue-demand.html",
+"해외"
+],
+[
+"The Inference",
+"https://theinference.org/article/infineon-ceo-says-ai-power-chip-shortage-runs-through-2027-with-the-order-book-above-10-billion",
+"해외"
+],
+[
+"TokenPost",
+"https://www.tokenpost.com/news/technology/67311",
+"해외"
+]
+]
+},
+{
+"cat": "ind",
+"date": "2026-12-02",
+"t": "[日経] DRAM 10개월 연속 사상 최고가…2025년 말 대비 2배 이상, 중국 등 일부 구매 자제",
+"s": "니혼게이자이에 따르면 AI 서버용 공급이 우선되면서 PC 등 범용 DRAM 품귀가 이어져 대량거래 가격이 10개월 연속 최고치를 경신했다. 가격은 2025년 말의 2배를 넘었고, 중국 등 일부 수요처에서는 구매를 미루는 움직임도 나왔다. 마이크론 일본법인 대표는 닛케이 인터뷰에서 '2027~28년 수급은 2026년보다 더 빠듯하다'며 수요처가 원하는 물량의 50% 정도만 조달하고 있다고 말했다.",
+"i": "메모리 신규 팹 가동이 2027년 하반기로 예상돼, 그 시점부터 메모리용 12인치 웨이퍼 투입이 늘어날 전망이다.",
+"src": [
+[
+"日本経済新聞",
+"https://www.nikkei.com/article/DGXZQOUB125BH0S6A111C2000000/",
+"해외"
+],
+[
+"日本経済新聞 (마이크론 인터뷰)",
+"https://www.nikkei.com/article/DGXZQOUB1637F0W6A111C2000000/",
+"해외"
+],
+[
+"BigGo Finance",
+"https://finance.biggo.com/news/50859d62-cf8f-4aab-8b3d-7d3cebc3a3d5",
+"해외"
 ]
 ]
 },
@@ -384,78 +515,30 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
 "해외"
 ]
 ]
-},
-{
-"cat": "comp",
-"date": "2026-12-06",
-"t": "中 웨이퍼 증설 가속…ESWIN 월 120만장 목표, MATCH Act가 변수",
-"s": "MATCH Act가 시행되지 않으면 중국이 2029년까지 12인치 웨이퍼를 월 150만장 생산할 수 있다는 분석이 나왔다. 중국 업체들은 2026년에만 월 최대 70만장을 증설하고 있으며, 시안 ESWIN은 12인치 월 120만장을 목표로 한다. 법안은 아직 의회 계류 중이다.",
-"i": "중국산 저가 12인치 웨이퍼의 공급 압력을 예의주시해야 한다. 수치는 2차 보도이므로 원문 확인이 필요하다.",
-"src": [
-[
-"TokenPost",
-"https://www.tokenpost.com/news/regulation/70057",
-"해외"
-],
-[
-"Crypto Briefing",
-"https://cryptobriefing.com/china-wafer-production-match-act/",
-"해외"
-],
-[
-"TrendForce",
-"https://datatrack.trendforce.com/blog/content/61356/u-s-seeks-to-extend-chip-equipment-controls-to-maintenance-as-u-s-japanese-and-dutch-equipment-suppliers-reassess-china-exposure",
-"해외"
-]
-]
 }
 ],
 "info": [
 {
-"type": "semi",
-"date": "2026-10-21",
-"t": "SEMI: 2026년 실리콘 웨이퍼 출하 11.8% 증가한 14,420 MSI…2029년까지 매년 사상 최대",
-"s": "SEMI 연례 전망에 따르면 2026년 웨이퍼 출하 면적은 14,420백만 평방인치(MSI)로 11.8% 늘어난다. 2027~2029년에도 매년 최고치를 새로 쓰며 2029년 17,034 MSI에 이를 전망이다. 2027년 증가율은 2026년보다 낮을 것으로 봤다. HBM 외 메모리 수요, 성숙 공정 가동률 회복, 고객 재고 조정 완화를 이유로 꼽았다.",
-"i": "2027년은 물량 증가율보다 가격(LTA) 인상이 실적을 좌우하는 해가 될 가능성이 크다.",
+"type": "conf",
+"date": "2026-12-12",
+"t": "IEDM 2026 (12/12~16, 샌프란시스코) 프로그램 공개…'미세화보다 3D 집적'",
+"s": "TSMC는 2세대 나노시트 A14 공정을, 인텔은 CFET용 게르마늄 나노리본을, SK하이닉스는 176단 4D 강유전체 낸드(FeNAND) 칩을, 소니는 하이브리드 칩온웨이퍼 적층 이미지센서를 발표한다. 12월 15일 메모리 세션에서는 3D 낸드 신뢰성과 3D D램 간섭 메커니즘을 다룬다. 한국 기관 논문은 58편이다.",
+"i": "하이브리드 본딩·3D 적층이 늘어날수록 웨이퍼 평탄도와 나노토폴로지 요구가 높아진다.",
 "src": [
 [
-"SEMI 보도자료",
-"https://www.semi.org/en/semi-press-release/semi-forecasts-11.8-percent-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029",
+"IEDM 공식 프로그램 (PDF)",
+"https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf",
 "해외"
 ],
 [
-"Semiconductor Digest",
-"https://www.semiconductor-digest.com/semi-forecasts-11-8-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029/",
+"SemiHub 분석",
+"https://semihub.io/en/blog/iedm-2026-guide.html",
 "해외"
 ],
 [
-"DQ India",
-"https://www.dqindia.com/semiconductors/semi-forecasts-118-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029-12753223",
-"해외"
-]
-]
-},
-{
-"type": "semi",
-"date": "2025-12-16",
-"t": "SEMI 연말 장비 전망: 2026년 1,450억 달러, 2027년 1,560억 달러로 사상 최대",
-"s": "SEMICON Japan 2025에서 발표된 전망으로, 반도체 장비 매출이 2026년 1,450억 달러, 2027년 1,560억 달러로 늘어난다. 2027년 웨이퍼 팹 장비(WFE)는 1,352억 달러다. 중국·대만·한국이 3대 투자 지역으로 남는다. 이번 주 SEMICON Japan 2026에서 새 연말 전망이 나올 예정이다.",
-"i": "장비 투자 증가는 1~2년 뒤 웨이퍼 투입량 증가로 이어지는 선행지표다.",
-"src": [
-[
-"SEMI 보도자료",
-"https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports",
-"해외"
-],
-[
-"Tom's Hardware",
-"https://www.tomshardware.com/tech-industry/semiconductors/sales-of-chip-production-equipment-to-reach-usd156-billion-by-2027-china-taiwan-and-korea-lead-intense-demand",
-"해외"
-],
-[
-"eeNews Europe",
-"https://www.eenewseurope.com/en/semi-forecasts-semiconductor-equipment-sales-reaching-156b-by-2027/",
-"해외"
+"KAIST 전기전자공학부",
+"https://ee.kaist.ac.kr/en/research-achieve/kaist-school-of-electrical-engineering-has-10-papers-accepted-for-ieee-iedm-2026/",
+"국내"
 ]
 ]
 },
@@ -485,32 +568,8 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
 },
 {
 "type": "conf",
-"date": "2026-12-12",
-"t": "IEDM 2026 (12/12~16, 샌프란시스코) 프로그램 공개…'미세화보다 3D 집적'",
-"s": "TSMC는 2세대 나노시트 A14 공정을, 인텔은 CFET용 게르마늄 나노리본을, SK하이닉스는 176단 4D 강유전체 낸드(FeNAND) 칩을, 소니는 하이브리드 칩온웨이퍼 적층 이미지센서를 발표한다. 12월 15일 메모리 세션에서는 3D 낸드 신뢰성과 3D D램 간섭 메커니즘을 다룬다. 한국 기관 논문은 58편이다.",
-"i": "하이브리드 본딩·3D 적층이 늘어날수록 웨이퍼 평탄도와 나노토폴로지 요구가 높아진다.",
-"src": [
-[
-"IEDM 공식 프로그램 (PDF)",
-"https://ieee-iedm.org/wp-content/uploads/2026/11/2026_IEDM_Program_v3.pdf",
-"해외"
-],
-[
-"SemiHub 분석",
-"https://semihub.io/en/blog/iedm-2026-guide.html",
-"해외"
-],
-[
-"KAIST 전기전자공학부",
-"https://ee.kaist.ac.kr/en/research-achieve/kaist-school-of-electrical-engineering-has-10-papers-accepted-for-ieee-iedm-2026/",
-"국내"
-]
-]
-},
-{
-"type": "conf",
 "date": "2026-12-07",
-"t": "니콘, 첨단 패키징용 노광기에 '배선 위치 보정' 기술 적용 (닛케이)",
+"t": "니콘, 첨단 패키징용 노광기에 '배선 위치 보정' 기술 적용 (Nikkei Asia)",
 "s": "니콘이 미국 Deca의 기술을 도입해, 첨단 패키징에서 칩이 어긋나게 놓였을 때 배선 패턴을 보정하는 기능을 차세대 장비에 넣는다. 300mm 웨이퍼를 처리하는 장비다.",
 "i": "칩렛·팬아웃 패키징 확대는 캐리어·인터포저용 웨이퍼 수요와도 연결된다.",
 "src": [
@@ -522,54 +581,6 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
 [
 "Joho no Todai",
 "https://kiosknews.app/article/2acff4c1b384168f",
-"해외"
-]
-]
-},
-{
-"type": "view",
-"date": "2026-12-01",
-"t": "WSTS 가을 전망: 2026년 세계 반도체 1조 8,032억 달러, 메모리 첫 1조 달러 돌파",
-"s": "WSTS는 2026년 시장 전망을 봄보다 약 2,920억 달러 올렸고, 상향분의 4분의 3 이상이 메모리에서 나왔다. 2027년 메모리 성장률 전망은 32%에서 50%로 올랐고, 시장 전체는 약 2조 6,000억 달러로 제시됐다. 물량보다 가격 상승 기여가 크다.",
-"i": "가격이 이끄는 성장이라, 메모리 가격이 꺾이면 웨이퍼 투입 계획이 빠르게 조정될 수 있다.",
-"src": [
-[
-"한국경제",
-"https://www.hankyung.com/article/202612024091g",
-"국내"
-],
-[
-"VLSI.kr",
-"https://www.vlsi.kr/ko/wsts-autumn-2026-forecast-flash-ko/",
-"국내"
-],
-[
-"VLSI.kr (2027 전망)",
-"https://www.vlsi.kr/ko/chip-market-forecast-2027-mb-ko/",
-"국내"
-]
-]
-},
-{
-"type": "view",
-"date": "2026-09-25",
-"t": "2027년 12인치 웨이퍼 장기계약 가격: 에피 15~25%, 폴리시드 40% 이상 인상 전망",
-"s": "대만 공상시보를 인용한 TrendForce 보도에 따르면 2027년 12인치 장기공급계약(LTA) 가격이 에피 웨이퍼 15~25%, 폴리시드 웨이퍼 40% 이상 오를 수 있다. 이는 협상 기대치이며 업계 전체 공식 가격이 아니다. UBS는 신규 공장 투자를 정당화하려면 40~50% 인상이 필요하다고 분석했다.",
-"i": "당사 2027년 LTA 협상 때 시장이 기대하는 인상 폭을 보여 주는 참고치다.",
-"src": [
-[
-"TrendForce",
-"https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/",
-"해외"
-],
-[
-"Tech Insider (UBS)",
-"https://tech-insider.org/ubs-silicon-wafer-prices-jump-40-percent-2027-2026/",
-"해외"
-],
-[
-"Wccftech",
-"https://wccftech.com/silicon-wafer-prices-to-surge-40-in-2027-as-ai-demand-squeezes-the-chip-supply-chain/",
 "해외"
 ]
 ]
@@ -616,12 +627,114 @@ input[type=search]{flex:1 1 200px;font:16px "Noto Sans KR",sans-serif;min-height
 "해외"
 ]
 ]
+},
+{
+"type": "view",
+"date": "2026-12-01",
+"t": "WSTS 가을 전망: 2026년 세계 반도체 1조 8,032억 달러, 메모리 첫 1조 달러 돌파",
+"s": "WSTS는 2026년 시장 전망을 봄보다 약 2,920억 달러 올렸고, 상향분의 4분의 3 이상이 메모리에서 나왔다. 2027년 메모리 성장률 전망은 32%에서 50%로 올랐고, 시장 전체는 약 2조 6,000억 달러로 제시됐다. 물량보다 가격 상승 기여가 크다.",
+"i": "가격이 이끄는 성장이라, 메모리 가격이 꺾이면 웨이퍼 투입 계획이 빠르게 조정될 수 있다.",
+"src": [
+[
+"日本経済新聞 (2027년 400조엔 돌파)",
+"https://www.nikkei.com/article/DGXZQOUC300N50Q6A131C2000000/",
+"해외"
+],
+[
+"한국경제",
+"https://www.hankyung.com/article/202612024091g",
+"국내"
+],
+[
+"VLSI.kr",
+"https://www.vlsi.kr/ko/wsts-autumn-2026-forecast-flash-ko/",
+"국내"
+],
+[
+"VLSI.kr (2027 전망)",
+"https://www.vlsi.kr/ko/chip-market-forecast-2027-mb-ko/",
+"국내"
+]
+]
+},
+{
+"type": "semi",
+"date": "2026-10-21",
+"t": "SEMI: 2026년 실리콘 웨이퍼 출하 11.8% 증가한 14,420 MSI…2029년까지 매년 사상 최대",
+"s": "SEMI 연례 전망에 따르면 2026년 웨이퍼 출하 면적은 14,420백만 평방인치(MSI)로 11.8% 늘어난다. 2027~2029년에도 매년 최고치를 새로 쓰며 2029년 17,034 MSI에 이를 전망이다. 2027년 증가율은 2026년보다 낮을 것으로 봤다. HBM 외 메모리 수요, 성숙 공정 가동률 회복, 고객 재고 조정 완화를 이유로 꼽았다.",
+"i": "2027년은 물량 증가율보다 가격(LTA) 인상이 실적을 좌우하는 해가 될 가능성이 크다.",
+"src": [
+[
+"SEMI 보도자료",
+"https://www.semi.org/en/semi-press-release/semi-forecasts-11.8-percent-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029",
+"해외"
+],
+[
+"Semiconductor Digest",
+"https://www.semiconductor-digest.com/semi-forecasts-11-8-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029/",
+"해외"
+],
+[
+"DQ India",
+"https://www.dqindia.com/semiconductors/semi-forecasts-118-growth-in-silicon-wafer-shipments-in-2026-with-record-highs-expected-through-2029-12753223",
+"해외"
+]
+]
+},
+{
+"type": "view",
+"date": "2026-09-25",
+"t": "2027년 12인치 웨이퍼 장기계약 가격: 에피 15~25%, 폴리시드 40% 이상 인상 전망",
+"s": "대만 공상시보를 인용한 TrendForce 보도에 따르면 2027년 12인치 장기공급계약(LTA) 가격이 에피 웨이퍼 15~25%, 폴리시드 웨이퍼 40% 이상 오를 수 있다. 이는 협상 기대치이며 업계 전체 공식 가격이 아니다. UBS는 신규 공장 투자를 정당화하려면 40~50% 인상이 필요하다고 분석했다.",
+"i": "당사 2027년 LTA 협상 때 시장이 기대하는 인상 폭을 보여 주는 참고치다.",
+"src": [
+[
+"TrendForce",
+"https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/",
+"해외"
+],
+[
+"Tech Insider (UBS)",
+"https://tech-insider.org/ubs-silicon-wafer-prices-jump-40-percent-2027-2026/",
+"해외"
+],
+[
+"Wccftech",
+"https://wccftech.com/silicon-wafer-prices-to-surge-40-in-2027-as-ai-demand-squeezes-the-chip-supply-chain/",
+"해외"
+]
+]
+},
+{
+"type": "semi",
+"date": "2025-12-16",
+"t": "SEMI 연말 장비 전망: 2026년 1,450억 달러, 2027년 1,560억 달러로 사상 최대",
+"s": "SEMICON Japan 2025에서 발표된 전망으로, 반도체 장비 매출이 2026년 1,450억 달러, 2027년 1,560억 달러로 늘어난다. 2027년 웨이퍼 팹 장비(WFE)는 1,352억 달러다. 중국·대만·한국이 3대 투자 지역으로 남는다. 이번 주 SEMICON Japan 2026에서 새 연말 전망이 나올 예정이다.",
+"i": "장비 투자 증가는 1~2년 뒤 웨이퍼 투입량 증가로 이어지는 선행지표다.",
+"src": [
+[
+"SEMI 보도자료",
+"https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-156-billion-dollars-in-2027-semi-reports",
+"해외"
+],
+[
+"Tom's Hardware",
+"https://www.tomshardware.com/tech-industry/semiconductors/sales-of-chip-production-equipment-to-reach-usd156-billion-by-2027-china-taiwan-and-korea-lead-intense-demand",
+"해외"
+],
+[
+"eeNews Europe",
+"https://www.eenewseurope.com/en/semi-forecasts-semiconductor-equipment-sales-reaching-156b-by-2027/",
+"해외"
+]
+]
 }
 ]
 }</script>
 <script>
 {
-const CATS={all:["전체","var(--ink)"],ind:["산업·정책","var(--c1)"],chip:["반도체 Chip Maker","var(--c2)"],comp:["경쟁사","var(--c3)"]};
+const CATS={all:["전체","var(--ink)"],ind:["산업·정책","var(--c1)"],chip:["반도체 Chip Maker","var(--c2)"],comp:["경쟁사","var(--c3)"],nikkei:["日本経済新聞","#c8102e"]};
+const isNk=x=>x.src.some(s=>/^https:\/\/(www\.)?nikkei\.com\//.test(String(s[1])));
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const safeUrl=u=>/^https:\/\//.test(String(u||""))?String(u):"#";
@@ -630,7 +743,7 @@ let data=JSON.parse($("seed").textContent), tab="all", itab="all";
 try{const t=localStorage.getItem("wafer-tab");if(t&&CATS[t])tab=t}catch(e){}
 const fmt=iso=>{const d=new Date(iso);if(isNaN(d))return "–";return d.toLocaleString("ko-KR",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"})+" KST"};
 
-function valid(d){return d&&Array.isArray(d.items)&&d.items.every(x=>x&&CATS[x.cat]&&x.t&&Array.isArray(x.src)&&x.src.length>=2)&&(!d.info||Array.isArray(d.info)&&d.info.every(x=>x&&ITYPES[x.type]&&x.t&&Array.isArray(x.src)))}
+function valid(d){return d&&Array.isArray(d.items)&&d.items.every(x=>x&&CATS[x.cat]&&x.cat!=="nikkei"&&x.t&&Array.isArray(x.src)&&x.src.length>=2)&&(!d.info||Array.isArray(d.info)&&d.info.every(x=>x&&ITYPES[x.type]&&x.t&&Array.isArray(x.src)))}
 const card=(x,n,c)=>`<article class="card">
     <div class="meta"><span class="tag" style="--c:${c}">${esc(n)}</span><span>${esc(x.date)}</span><span>출처 ${x.src.length}곳</span></div>
     <h3><strong>${esc(x.t)}</strong></h3><p>${esc(x.s)}</p>
@@ -646,7 +759,7 @@ function renderInfo(){
 
 function renderTabs(){
   $("tabs").innerHTML=Object.entries(CATS).map(([k,[n]])=>{
-    const c=k==="all"?data.items.length:data.items.filter(x=>x.cat===k).length;
+    const c=k==="all"?data.items.length:data.items.filter(x=>k==="nikkei"?isNk(x):x.cat===k).length;
     return `<button data-k="${k}" aria-pressed="${k===tab}">${n} ${c}</button>`}).join("");
 }
 function renderKey(){
@@ -655,7 +768,7 @@ function renderKey(){
 }
 function renderList(){
   const q=$("q").value.trim().toLowerCase();
-  const rows=data.items.filter(x=>(tab==="all"||x.cat===tab)&&(!q||[x.t,x.s,x.i,...x.src.map(s=>s[0])].join(" ").toLowerCase().includes(q)))
+  const rows=data.items.filter(x=>(tab==="all"||(tab==="nikkei"?isNk(x):x.cat===tab))&&(!q||[x.t,x.s,x.i,...x.src.map(s=>s[0])].join(" ").toLowerCase().includes(q)))
     .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   $("list").innerHTML=rows.length?rows.map(x=>card(x,...CATS[x.cat])).join(""):`<div class="empty">조건에 맞는 뉴스가 없습니다.</div>`;
 }
